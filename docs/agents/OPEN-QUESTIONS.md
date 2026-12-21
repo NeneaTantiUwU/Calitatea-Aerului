@@ -15,6 +15,10 @@
 - Q-004 · How is the app released and deployed (branches, versioning, host)?
 - Q-005 · How do we screenshot this app?
 - Q-006 · What are the design tokens, and is there a design board or Figma file?
+- Q-007 · Care e pragul de alertă implicit?
+- Q-008 · Prin ce canale trimite aplicația alerte?
+- Q-009 · După câte ore fără date e considerat oprit un senzor?
+- Q-010 · Intră evenimentele grave (explozie, eveniment nuclear) în aplicație și din ce sursă?
 
 ---
 
@@ -47,3 +51,27 @@
 - **Status:** open
 - **Blocks:** DESIGN.md token tables and Source; every new screen mock.
 - **Who answers:** the project owner or designer
+
+## Q-007 · Care e pragul de alertă implicit?
+- **Status:** open
+- **Blocks:** valoarea de pornire a alertelor (D-005).
+- **Who answers:** the project owner
+- **Context:** INTERVIEW.md, răspunsul 9: vor un prag stabilit în aplicație, dar nu au dat o valoare.
+
+## Q-008 · Prin ce canale trimite aplicația alerte?
+- **Status:** open
+- **Blocks:** trimiterea alertelor și ecranul de setări (D-005).
+- **Who answers:** the project owner
+- **Context:** INTERVIEW.md, răspunsul 10: vor să le poată seta, dar nu au numit un canal sau ore.
+
+## Q-009 · După câte ore fără date e considerat oprit un senzor?
+- **Status:** open
+- **Blocks:** trecerea la cel mai apropiat senzor (D-006).
+- **Who answers:** the project owner
+- **Context:** INTERVIEW.md, răspunsul 13: descrie ce face aplicația, nu și după cât timp.
+
+## Q-010 · Intră evenimentele grave (explozie, eveniment nuclear) în aplicație și din ce sursă?
+- **Status:** open
+- **Blocks:** alertele pentru evenimente grave.
+- **Who answers:** the project owner
+- **Context:** INTERVIEW.md, răspunsul 9 le cere; sursele din D-001 nu conțin această informație.

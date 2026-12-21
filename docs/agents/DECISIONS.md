@@ -11,6 +11,13 @@
 ## Index
 
 - D-001 · Surse de date: senzori Sensor.Community live, stația EEA ca referință pe istoric
+- D-002 · Utilizatorii: adulți din Cluj-Napoca care ies la plimbare
+- D-003 · Ecranul principal: cerc colorat cu scor și evoluția pe zi
+- D-004 · Locuri: locuința, parcurile apropiate, locația curentă
+- D-005 · Fiecare utilizator își setează propriile alerte
+- D-006 · Senzor oprit: folosim cel mai apropiat și spunem asta
+- D-007 · Fiecare măsurătoare își arată sursa
+- D-008 · Ce nu intră în aplicație
 
 ---
 
@@ -22,4 +29,67 @@
 - **Why:** EEA e sursa oficială, fără cheie, în µg/m³, dar datele pentru Cluj se opresc pe 23.11.2026.
 - **Rejected:** OpenAQ (cere cheie API, nu trimite mail de confirmare inregistrare pe gmail); calitateaer.ro (incalcarea termenilor si conditiilor, nu pot intrerupe serverele cand colectez date).
 - **Evidence:** DATA.md (Sursa 1 și Sursa 2, verificate 2026-12-20)
+- **Source:** user · confidence high
+
+## D-002 · Utilizatorii: adulți din Cluj-Napoca care ies la plimbare
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Aplicația e pentru adulți din Cluj-Napoca care ies la plimbare și vor să știe cum e aerul acum, fără cunoștințe tehnice.
+- **Why:** Persoana intervievată se plimbă 30–40 de minute după muncă și în weekend, iar acum judecă aerul doar după miros și vizibilitate.
+- **Evidence:** INTERVIEW.md, răspunsurile 2 și 3
+- **Source:** user · confidence high
+
+## D-003 · Ecranul principal: cerc colorat cu scor și evoluția pe zi
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Primul ecran arată calitatea actuală a aerului într-un cerc transparent, cu marginea groasă colorată (verde, galben, roșu) și scorul în mijloc, în aceeași culoare, plus evoluția pe parcursul zilei. Click pe cerc deschide explicații și activitățile recomandate afară.
+- **Why:** Așa a descris persoana intervievată afișarea cea mai ușor de înțeles. Cauza poluării nu e în sursele din D-001, deci nu o afișăm ca fapt.
+- **Evidence:** INTERVIEW.md, răspunsurile 6 și 7
+- **Source:** user · confidence high
+
+## D-004 · Locuri: locuința, parcurile apropiate, locația curentă
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Utilizatorul vede aerul pentru locuință, parcurile din apropiere și locația lui curentă, detectată automat.
+- **Why:** Acestea sunt locurile cerute în interviu.
+- **Evidence:** INTERVIEW.md, răspunsul 8
+- **Source:** user · confidence high
+
+## D-005 · Fiecare utilizator își setează propriile alerte
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Pragul, canalul și orele alertelor se setează din aplicație, separat pentru fiecare utilizator. Alerta pornește când poluarea depășește pragul setat.
+- **Why:** Fiecare vrea să-și aleagă alertele, iar prea multe notificări deranjează. Valoarea implicită a pragului nu a fost dată în interviu și rămâne de stabilit.
+- **Evidence:** INTERVIEW.md, răspunsurile 9, 10, 11 și 14
+- **Source:** user · confidence high
+
+## D-006 · Senzor oprit: folosim cel mai apropiat și spunem asta
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Când senzorul obișnuit nu mai trimite date, aplicația folosește cel mai apropiat senzor care funcționează, spune care e acela și că senzorul obișnuit nu funcționează.
+- **Why:** Cerut în interviu; senzorii voluntari se pot opri oricând (DATA.md, Sursa 2, punctul 7). După câte ore un senzor e considerat oprit rămâne de stabilit.
+- **Evidence:** INTERVIEW.md, răspunsul 13
+- **Source:** user · confidence high
+
+## D-007 · Fiecare măsurătoare își arată sursa
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Lângă fiecare valoare apare sursa ei: senzor voluntar Sensor.Community sau stație oficială (EEA).
+- **Why:** Persoana intervievată vrea să vadă sursa și are mai multă încredere în stațiile oficiale, iar datele live vin de la voluntari (D-001).
+- **Evidence:** INTERVIEW.md, răspunsul 12
+- **Source:** user · confidence high
+
+## D-008 · Ce nu intră în aplicație
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Fără reclame, grafice complicate, termeni prea tehnici, funcții fără legătură cu poluarea și fără colectarea datelor personale care nu sunt necesare.
+- **Why:** Sunt lucrurile pe care persoana intervievată nu le vrea.
+- **Evidence:** INTERVIEW.md, răspunsul 14
 - **Source:** user · confidence high
