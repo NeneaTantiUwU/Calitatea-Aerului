@@ -18,6 +18,7 @@
 - D-006 · Senzor oprit: folosim cel mai apropiat și spunem asta
 - D-007 · Fiecare măsurătoare își arată sursa
 - D-008 · Ce nu intră în aplicație
+- D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
 
 ---
 
@@ -92,4 +93,14 @@
 - **Rule:** Fără reclame, grafice complicate, termeni prea tehnici, funcții fără legătură cu poluarea și fără colectarea datelor personale care nu sunt necesare.
 - **Why:** Sunt lucrurile pe care persoana intervievată nu le vrea.
 - **Evidence:** INTERVIEW.md, răspunsul 14
+- **Source:** user · confidence high
+
+## D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Totul e în JavaScript: server Node.js cu Express, pagini EJS cu JavaScript simplu și SVG, bază de date PostgreSQL cu SQL scris direct și un worker Node.js separat care preia datele. Testele rulează cu Vitest pe Postgres real, codul e verificat cu ESLint, iar local totul pornește cu Docker Compose.
+- **Why:** Cunosc JavaScript și trebuie să pot explica și modifica codul fără AI la susținere. Laboratorul 2 cere în CI linter, teste pe Postgres real și `npm audit`.
+- **Rejected:** Java cu Spring Boot (mai mult de învățat și tot cere JavaScript în pagină); React și Next.js (multe concepte noi pentru o aplicație cu puține ecrane).
+- **Evidence:** cerințele din Laboratorul 2 (CI)
 - **Source:** user · confidence high
