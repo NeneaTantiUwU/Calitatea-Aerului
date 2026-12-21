@@ -19,6 +19,7 @@
 - Q-008 · Prin ce canale trimite aplicația alerte?
 - Q-009 · După câte ore fără date e considerat oprit un senzor?
 - Q-010 · Intră evenimentele grave (explozie, eveniment nuclear) în aplicație și din ce sursă?
+- Q-011 · Cum se calculează scorul și la ce valori se schimbă culoarea cercului?
 
 ---
 
@@ -75,3 +76,9 @@
 - **Blocks:** alertele pentru evenimente grave.
 - **Who answers:** the project owner
 - **Context:** INTERVIEW.md, răspunsul 9 le cere; sursele din D-001 nu conțin această informație.
+
+## Q-011 · Cum se calculează scorul și la ce valori se schimbă culoarea cercului?
+- **Status:** open
+- **Blocks:** cercul de pe ecranul principal (D-003).
+- **Who answers:** the project owner
+- **Context:** INTERVIEW.md, răspunsul 7: cere un scor și culorile verde, galben, roșu, dar nu spune ce poluant sau ce valori.
