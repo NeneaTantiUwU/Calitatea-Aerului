@@ -1,7 +1,7 @@
 # Interviu
 
-- Persoana (inițiale, vârsta aproximativă, ocupația): C.A., 28 ani, Inginer Software
-- Orașul și zona: Cluj Napoca, Centru
+- Persoana (inițiale, vârsta aproximativă, ocupația): C.A., 25 - 30 ani, Inginer Software
+- Orașul: Cluj Napoca
 - Relația cu mine: verișoară (rudă)
 - A participat și soțul (da/nu, inițiale): da, A.A.
 - Data: 21/12/2026
