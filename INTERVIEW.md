@@ -69,4 +69,27 @@
 
 ## Ce schimb în aplicație după interviu
 
-- Răspunsul nr. … → decizia D-…
+Deciziile sunt în [DECISIONS.md](docs/agents/DECISIONS.md), iar întrebările deschise în
+[OPEN-QUESTIONS.md](docs/agents/OPEN-QUESTIONS.md).
+
+- Răspunsurile 2 și 3 → D-002: aplicația e pentru adulți care ies la plimbare și acum
+  judecă aerul după miros și vizibilitate.
+- Răspunsurile 6 și 7 → D-003: primul ecran are cercul colorat cu scorul în mijloc și
+  evoluția pe zi; click pe cerc deschide explicații și recomandări.
+- Răspunsul 7 → D-010: cercul are trei culori, cu pragurile din indicele european.
+- Răspunsul 8 → D-004: locuința, parcurile din apropiere și locația curentă.
+- Răspunsurile 9, 10, 11 și 14 → D-005: fiecare își setează pragul, canalul și orele
+  alertelor.
+- Răspunsul 12 → D-007: fiecare măsurătoare își arată sursa.
+- Răspunsul 13 → D-006: când un senzor se oprește, aplicația folosește cel mai apropiat
+  și spune asta.
+- Răspunsul 14 → D-008: fără reclame, grafice complicate, termeni prea tehnici și
+  colectare excesivă de date personale.
+
+Ce a rămas neclar după interviu:
+
+- Răspunsul 9 → Q-007 (pragul de alertă implicit) și Q-010 (evenimentele grave).
+- Răspunsul 10 → Q-008 (canalele de alertă).
+- Răspunsul 13 → Q-009 (după câte ore un senzor e considerat oprit).
+
+Răspunsurile 1, 4 și 5 nu au dus încă la o decizie.
