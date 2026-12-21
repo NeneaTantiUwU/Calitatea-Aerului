@@ -19,6 +19,7 @@
 - D-007 · Fiecare măsurătoare își arată sursa
 - D-008 · Ce nu intră în aplicație
 - D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
+- D-010 · Scorul și culorile cercului: după indicele european
 
 ---
 
@@ -103,4 +104,13 @@
 - **Why:** Cunosc JavaScript și trebuie să pot explica și modifica codul fără AI la susținere. Laboratorul 2 cere în CI linter, teste pe Postgres real și `npm audit`.
 - **Rejected:** Java cu Spring Boot (mai mult de învățat și tot cere JavaScript în pagină); React și Next.js (multe concepte noi pentru o aplicație cu puține ecrane).
 - **Evidence:** cerințele din Laboratorul 2 (CI)
+- **Source:** user · confidence high
+
+## D-010 · Scorul și culorile cercului: după indicele european
+
+- **Status:** approved
+- **Date:** 2026-12-21
+- **Rule:** Scorul e media pe ultima oră, în µg/m³, cu numele poluantului sub ea. Verde: PM2.5 până la 15 și PM10 până la 45. Galben: PM2.5 peste 15, până la 50, sau PM10 peste 45, până la 120. Roșu: PM2.5 peste 50 sau PM10 peste 120. Culoarea o dă poluantul cu nivelul mai rău, iar cercul îl arată pe acela.
+- **Why:** Pragurile sunt cele din indicele european, actualizat după recomandările OMS din 2021 și calculat pe valori orare. Cele 6 niveluri sunt grupate în cele 3 culori cerute în interviu: verde (bun, acceptabil), galben (moderat), roșu (rău, foarte rău, extrem de rău).
+- **Evidence:** EEA, Indicele european de calitate a aerului, https://airindex.eea.europa.eu/AQI/index.html (textul paginii citit prin motorul de căutare la 2026-12-21; pagina răspundea cu 503); INTERVIEW.md, răspunsul 7
 - **Source:** user · confidence high

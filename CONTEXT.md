@@ -17,7 +17,7 @@ _Avoid_: citire, înregistrare
 **Sursă** (substantiv) — de unde vine o măsurătoare: Sensor.Community sau EEA (D-007).
 _Avoid_: furnizor, origine
 
-**Scor** (substantiv) — numărul afișat în mijlocul cercului de pe ecranul principal (D-003); cum se calculează: Q-011.
+**Scor** (substantiv) — numărul afișat în mijlocul cercului de pe ecranul principal (D-003); cum se calculează: D-010.
 _Avoid_: indice, notă
 
 **Loc** (substantiv) — un punct pentru care utilizatorul vede aerul: locuința, un parc sau locația curentă (D-004).
