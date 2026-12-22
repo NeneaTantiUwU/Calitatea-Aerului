@@ -32,5 +32,5 @@ _Avoid_: notificare, avertizare
 **Senzor oprit** (substantiv) — senzor care nu mai trimite date și e înlocuit cu cel mai apropiat care funcționează (D-006); după cât timp: Q-009.
 _Avoid_: senzor defect, senzor inactiv
 
-**Worker** (substantiv) — programul separat care preia periodic datele din surse și le salvează (D-009).
+**Worker** (substantiv) — programul separat care preia periodic datele din surse și le salvează (D-013).
 _Avoid_: cron, job

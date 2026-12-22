@@ -16,9 +16,10 @@
 - D-006 · Senzor oprit: folosim cel mai apropiat și spunem asta
 - D-007 · Fiecare măsurătoare își arată sursa
 - D-008 · Ce nu intră în aplicație
-- D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
 - D-010 · Scorul și culorile cercului: după indicele european
 - D-011 · Surse de date: senzori Sensor.Community și Open-Meteo
+- D-012 · Aceeași oră cu altă valoare: rămâne ultima
+- D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript
 
 ---
 
@@ -85,17 +86,6 @@
 - **Evidence:** INTERVIEW.md, răspunsul 14
 - **Source:** user · confidence high
 
-## D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
-
-- **Status:** approved
-- **Date:** 2026-12-21
-- **Rule:** Totul e în JavaScript: server Node.js cu Express, pagini EJS cu JavaScript simplu și SVG, bază de date PostgreSQL cu SQL scris direct și un worker Node.js separat care preia datele. Testele rulează cu Vitest pe Postgres real, codul e verificat cu ESLint, iar local totul pornește cu Docker Compose.
-- **Why:** Cunosc JavaScript și trebuie să pot explica și modifica codul fără AI la susținere. Laboratorul 2 cere în CI linter, teste pe Postgres real și `npm audit`.
-- **Rejected:** Java cu Spring Boot (mai mult de învățat și tot cere JavaScript în pagină); React și Next.js (multe concepte noi pentru o aplicație cu puține ecrane).
-- **Evidence:** cerințele din Laboratorul 2 (CI)
-- **Source:** user · confidence high
-- **Confirmed:** 2026-12-22
-
 ## D-010 · Scorul și culorile cercului: după indicele european
 
 - **Status:** approved
@@ -113,4 +103,22 @@
 - **Why:** Fișa P06 cere minimum 2 surse colectate continuu. Datele EEA pentru Cluj s-au oprit pe 2026-11-23. Open-Meteo e în lista de surse din fișă, merge fără cheie și are date la zi.
 - **Rejected:** EEA (fără date noi din 2026-11-23); OpenAQ (cere cheie API); calitateaer.ro (condițiile de utilizare, vezi D-001).
 - **Evidence:** DATA.md (Sursa 1, Sursa 2 și „Surse verificate și nefolosite”)
+- **Source:** user · confidence high
+
+## D-012 · Aceeași oră cu altă valoare: rămâne ultima
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** Dacă o sursă trimite din nou aceeași oră cu altă valoare, păstrăm ultima valoare primită. Măsurătoarea reține când s-a schimbat (`changed_at`), iar jurnalul preluărilor (`ingestion_runs`) câte s-au schimbat.
+- **Why:** Modelul Open-Meteo se recalculează cel puțin o dată pe zi, deci ultima valoare ar trebui să fie cea mai bună estimare. Schimbarea rămâne vizibilă, nu ascunsă.
+- **Rejected:** păstrarea primei valori (regula de până acum): ar rămâne în bază estimări depășite.
+- **Evidence:** src/ingest.js, migrations/002_open_meteo.sql, test/ingest.test.js
+- **Source:** user · confidence high
+
+## D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** Serverul web (API, login, roluri, alerte, raport) e în Java cu Spring Boot. Worker-ul care preia datele rămâne în JavaScript cu Node.js, iar paginile folosesc JavaScript în browser. Baza de date e PostgreSQL, cu SQL scris direct. Worker-ul e testat cu Vitest pe Postgres real și verificat cu ESLint. Local totul pornește cu Docker Compose.
+- **Why:** Vreau să folosesc Java și JavaScript, limbajele pe care le știu. Worker-ul merge deja, are teste și colectează datele cerute de fișa P06, deci nu se rescrie. Serverul din Node.js are doar `/health`, deci schimbarea costă puțin acum.
+- **Rejected:** totul în JavaScript (D-009): un singur limbaj, mai simplu, dar fără Java; totul în Java: ar însemna rescrierea worker-ului care merge.
+- **Evidence:** src/server.js (doar `/health`), src/worker.js; detaliile rămase deschise: Q-012
 - **Source:** user · confidence high

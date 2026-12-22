@@ -3,7 +3,7 @@
 Aplicație web care arată cum e aerul acum în Cluj-Napoca, pe înțelesul tuturor.
 Proiect pentru Tehnologii Web II, ULBS.
 
-**Stare:** în lucru. Worker-ul preia și salvează măsurătorile; ecranele nu există încă.
+**Stare:** în lucru. Worker-ul preia și salvează date din ambele surse; ecranele nu există încă.
 
 ## Pentru cine
 
@@ -36,15 +36,16 @@ tehnice (D-002). Cerințele vin dintr-un interviu real: [INTERVIEW.md](INTERVIEW
 | Sursa | Folosire | Atribuire |
 | ----- | -------- | --------- |
 | Sensor.Community, 4 senzori | date live | Date: Sensor.Community (senzori voluntari), licență DbCL v1.0 |
-| Open-Meteo Air Quality | estimări orare din model (preluarea nu e construită încă) | Date: Open-Meteo.com, din prognoza CAMS (Copernicus), CC BY 4.0 |
+| Open-Meteo Air Quality | estimări orare din model, pentru tot orașul | Date: Open-Meteo.com, din prognoza CAMS (Copernicus), CC BY 4.0 |
 
 Datele vin de la senzori voluntari și dintr-un model, deci nu sunt măsurători oficiale. Detalii, licențe
 și restricții: [DATA.md](DATA.md).
 
 ## Tehnologii
 
-Node.js cu Express, EJS, PostgreSQL, un worker Node.js pentru preluarea datelor, Vitest,
-ESLint și Docker Compose (D-009).
+Server web în Java cu Spring Boot, worker în Node.js pentru preluarea datelor, JavaScript în
+pagini, PostgreSQL, Vitest, ESLint și Docker Compose (D-013). Serverul Java nu e construit încă:
+deocamdată rulează unul mic în Node.js, care are doar `/health`.
 
 ## Pornire locală
 

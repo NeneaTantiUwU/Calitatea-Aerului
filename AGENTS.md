@@ -78,11 +78,12 @@ without new evidence. A rejected proposal is added there with the reason.
 
 ## 1. What this repo is
 A web app that shows the current air quality in Cluj-Napoca (scope: `README.md`).
-Built so far: the worker that saves measurements, the database and `/health`. No screens
+Built so far: the worker that saves measurements from two sources, the database and `/health`. No screens
 yet. Hosting is not decided (Q-004).
 
 ## 2. Stack and commands
-Node.js 26, Express, PostgreSQL 16, Vitest, ESLint, Docker Compose (D-009). Settings come
+Node.js 26, Express, PostgreSQL 16, Vitest, ESLint, Docker Compose. D-013: the web server
+moves to Java with Spring Boot (not built yet; today it is `src/server.js`). Settings come
 from `.env`; names and examples are in `.env.example`.
 
 ```bash
@@ -96,7 +97,8 @@ from `.env`; names and examples are in `.env.example`.
 ```
 
 ## 3. Layout
-- `src/` — `server.js` (web), `worker.js` (ingest loop), `ingest.js`, `parse.js`, `migrate.js`, `config.js`.
+- `src/` — `server.js` (web), `worker.js` (one loop per source), `ingest.js` (saving and journal), `http.js` (request with retries), `migrate.js`, `config.js`.
+- `src/sources/` — one adapter per data source: `name` and `fetchMeasurements`.
 - `migrations/` — SQL files, run once each, in name order. Never edit one that has run; add a new file.
 - `test/` — Vitest; the database tests use the `db-test` service.
 - `docs/agents/` — the knowledge ledger (decisions, patterns, contracts, questions, architecture).

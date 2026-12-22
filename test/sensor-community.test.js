@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseMeasurements } from '../src/parse.js';
+import { parseMeasurements } from '../src/sources/sensor-community.js';
 
 const reading = (values, timestamp = '2026-12-22 09:58:26') => ({
   timestamp,
