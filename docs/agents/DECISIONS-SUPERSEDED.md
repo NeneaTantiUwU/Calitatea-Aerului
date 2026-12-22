@@ -9,6 +9,7 @@
 
 ## Index
 - D-001 · Surse de date: senzori Sensor.Community live, stația EEA ca referință pe istoric · _superseded-by D-011_
+- D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL · _superseded-by D-013_
 
 ---
 
@@ -20,4 +21,14 @@
 - **Why:** EEA e sursa oficială, fără cheie, în µg/m³, dar datele pentru Cluj se opresc pe 23.11.2026.
 - **Rejected:** OpenAQ (cere cheie API, nu trimite mail de confirmare inregistrare pe gmail); calitateaer.ro (incalcarea termenilor si conditiilor, nu pot intrerupe serverele cand colectez date).
 - **Evidence:** DATA.md (Sursa 1 și Sursa 2, verificate 2026-12-20)
+- **Source:** user · confidence high
+
+## D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
+
+- **Status:** superseded-by D-013
+- **Date:** 2026-12-21
+- **Rule:** Totul e în JavaScript: server Node.js cu Express, pagini EJS cu JavaScript simplu și SVG, bază de date PostgreSQL cu SQL scris direct și un worker Node.js separat care preia datele. Testele rulează cu Vitest pe Postgres real, codul e verificat cu ESLint, iar local totul pornește cu Docker Compose.
+- **Why:** Cunosc JavaScript și trebuie să pot explica și modifica codul fără AI la susținere. Laboratorul 2 cere în CI linter, teste pe Postgres real și `npm audit`.
+- **Rejected:** Java cu Spring Boot (mai mult de învățat și tot cere JavaScript în pagină); React și Next.js (multe concepte noi pentru o aplicație cu puține ecrane).
+- **Evidence:** cerințele din Laboratorul 2 (CI)
 - **Source:** user · confidence high

@@ -82,7 +82,8 @@ Built so far: the worker that saves measurements from two sources, the database 
 yet. Hosting is not decided (Q-004).
 
 ## 2. Stack and commands
-Node.js 26, Express, PostgreSQL 16, Vitest, ESLint, Docker Compose (D-009). Settings come
+Node.js 26, Express, PostgreSQL 16, Vitest, ESLint, Docker Compose. D-013: the web server
+moves to Java with Spring Boot (not built yet; today it is `src/server.js`). Settings come
 from `.env`; names and examples are in `.env.example`.
 
 ```bash

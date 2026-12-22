@@ -7,7 +7,8 @@
 
 ## Overview
 One Node.js project with two programs, a web server and a worker, sharing one PostgreSQL
-database. Hosting is open (Q-004).
+database. Hosting is open (Q-004). D-013: the web server will be replaced by one in Java
+with Spring Boot; the worker stays in Node.js.
 
 ## Parts
 | Part | Path | Responsibility | Talks to |

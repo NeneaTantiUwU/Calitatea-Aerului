@@ -43,8 +43,9 @@ Datele vin de la senzori voluntari și dintr-un model, deci nu sunt măsurători
 
 ## Tehnologii
 
-Node.js cu Express, EJS, PostgreSQL, un worker Node.js pentru preluarea datelor, Vitest,
-ESLint și Docker Compose (D-009).
+Server web în Java cu Spring Boot, worker în Node.js pentru preluarea datelor, JavaScript în
+pagini, PostgreSQL, Vitest, ESLint și Docker Compose (D-013). Serverul Java nu e construit încă:
+deocamdată rulează unul mic în Node.js, care are doar `/health`.
 
 ## Pornire locală
 
