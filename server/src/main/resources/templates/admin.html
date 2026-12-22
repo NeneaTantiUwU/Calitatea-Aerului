@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Administrare · Calitatea aerului</title>
+</head>
+<body>
+<main>
+  <h1>Administrare</h1>
+  <p><a th:href="@{/account}">Contul meu</a></p>
+
+  <h2>Surse de date</h2>
+  <p>Ce oprești nu mai colectează date, deci rămâne un gol până pornești la loc.</p>
+  <table>
+    <thead><tr><th scope="col">Număr</th><th scope="col">Sursă</th><th scope="col">Stare</th><th scope="col">Acțiune</th></tr></thead>
+    <tbody>
+    <tr th:each="sensor : ${sensors}">
+      <th scope="row" th:text="${sensor.id}"></th>
+      <td th:text="${sensor.source}"></td>
+      <td th:text="${sensor.active} ? 'pornit' : 'oprit'"></td>
+      <td>
+        <form method="post" th:action="@{/admin/sensors/{id}/active(id=${sensor.id})}">
+          <input type="hidden" name="active" th:value="${!sensor.active}">
+          <button type="submit" th:with="action=${sensor.active ? 'Oprește' : 'Pornește'}" th:text="${action}"
+                  th:attr="aria-label=${action + ' ' + sensor.source + ' ' + sensor.id}"></button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h2>Ultimele preluări</h2>
+  <p th:if="${runs.isEmpty()}">Nu există preluări încă. Apar aici după ce pornește worker-ul.</p>
+  <table th:unless="${runs.isEmpty()}">
+    <thead><tr><th scope="col">Ora (România)</th><th scope="col">Număr</th><th scope="col">Sursă</th><th scope="col">Valori noi</th><th scope="col">Valori schimbate</th><th scope="col">Rezultat</th></tr></thead>
+    <tbody>
+    <tr th:each="run : ${runs}">
+      <td th:text="${run.time()}"></td>
+      <td th:text="${run.sensorId}"></td>
+      <td th:text="${run.source}"></td>
+      <td th:text="${run.saved}"></td>
+      <td th:text="${run.changed}"></td>
+      <td th:text="${run.error} == null ? 'reușit' : 'eroare: ' + ${run.error}"></td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

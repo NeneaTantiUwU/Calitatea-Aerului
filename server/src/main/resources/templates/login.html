@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Intră în cont · Calitatea aerului</title>
+</head>
+<body>
+<main>
+  <h1>Intră în cont</h1>
+  <p th:if="${param.error}" role="alert">Emailul sau parola nu sunt corecte. Încearcă din nou.</p>
+  <p th:if="${param.registered}" role="status">Contul a fost creat. Acum poți intra.</p>
+  <p th:if="${param.logout}" role="status">Ai ieșit din cont.</p>
+  <form method="post" th:action="@{/login}">
+    <p><label for="email">Email</label><br>
+      <input id="email" name="email" type="email" autocomplete="username" required autofocus></p>
+    <p><label for="password">Parolă</label><br>
+      <input id="password" name="password" type="password" autocomplete="current-password" required></p>
+    <p><button type="submit">Intră în cont</button></p>
+  </form>
+  <p>Nu ai cont? <a th:href="@{/register}">Creează un cont</a></p>
+</main>
+</body>
+</html>

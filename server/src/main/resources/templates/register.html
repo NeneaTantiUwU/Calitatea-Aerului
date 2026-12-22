@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Creează un cont · Calitatea aerului</title>
+</head>
+<body>
+<main>
+  <h1>Creează un cont</h1>
+  <p>Ai nevoie de cont doar pentru setările tale. Datele despre aer se văd și fără cont.</p>
+  <form method="post" th:action="@{/register}" th:object="${registration}" novalidate>
+    <p><label for="email">Email</label><br>
+      <input id="email" name="email" type="email" autocomplete="username" required th:value="*{email}"
+             th:attr="aria-invalid=${#fields.hasErrors('email')}" aria-describedby="email-error"><br>
+      <strong id="email-error" role="alert" th:if="${#fields.hasErrors('email')}" th:text="${#fields.errors('email')[0]}"></strong></p>
+    <p><label for="password">Parolă</label><br>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required
+             th:attr="aria-invalid=${#fields.hasErrors('password')}" aria-describedby="password-help password-error"><br>
+      <small id="password-help">Cel puțin 10 caractere.</small><br>
+      <strong id="password-error" role="alert" th:if="${#fields.hasErrors('password')}" th:text="${#fields.errors('password')[0]}"></strong></p>
+    <p><button type="submit">Creează contul</button></p>
+  </form>
+  <p>Ai deja cont? <a th:href="@{/login}">Intră în cont</a></p>
+</main>
+</body>
+</html>

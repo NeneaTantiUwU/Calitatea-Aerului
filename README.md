@@ -3,7 +3,7 @@
 Aplicație web care arată cum e aerul acum în Cluj-Napoca, pe înțelesul tuturor.
 Proiect pentru Tehnologii Web II, ULBS.
 
-**Stare:** în lucru. Worker-ul preia și salvează date din ambele surse; ecranele nu există încă.
+**Stare:** în lucru. Worker-ul preia și salvează date din ambele surse, iar serverul are conturi cu două roluri; ecranele cu date nu există încă.
 
 ## Pentru cine
 
@@ -59,6 +59,14 @@ docker compose logs -f worker   # ce măsurători se salvează
 ```
 
 Documentația API-ului: http://localhost:3000/swagger-ui.html
+
+Conturi (D-014): creează unul la http://localhost:3000/register. Ca să devină administrator,
+rulează comanda de mai jos cu emailul contului, apoi intră din nou în cont:
+
+```bash
+docker compose exec db psql -U postgres -d calitatea_aerului \
+  -c "UPDATE users SET role = 'ADMIN' WHERE email = 'nume@exemplu.ro'"
+```
 
 Teste:
 

@@ -79,7 +79,8 @@ without new evidence. A rejected proposal is added there with the reason.
 ## 1. What this repo is
 A web app that shows the current air quality in Cluj-Napoca (scope: `README.md`).
 Built so far: the worker that saves measurements from two sources, the database, and
-the web server with `/health` and `/api/sensors`. No screens yet. Hosting is not decided (Q-004).
+the web server with `/health`, `/api/sensors`, accounts with two roles and the admin page.
+These pages are unstyled until the design is decided (Q-006). No main screen yet. Hosting is not decided (Q-004).
 
 ## 2. Stack and commands
 Web server: Java 25, Spring Boot 4.2, Maven. Worker: Node.js 26, Vitest, ESLint. Both use
@@ -109,7 +110,8 @@ from `.env`; names and examples are in `.env.example`.
 - `.claude/` — the `/plan` and `/build` skills and the planner/builder agents.
 
 ## 4. Rules for this repo
-- None yet beyond the block above. Add day-to-day mechanics here as the code appears.
+- A new route needs login unless `SecurityConfig` lists it as public (D-014).
+- Never put a real person's account in a test or a seed.
 
 ## 5. Release
 Not decided (Q-004). Nothing is pushed, tagged or deployed without the user's go.
