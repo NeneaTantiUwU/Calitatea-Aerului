@@ -44,26 +44,28 @@ Datele vin de la senzori voluntari și dintr-un model, deci nu sunt măsurători
 ## Tehnologii
 
 Server web în Java cu Spring Boot, worker în Node.js pentru preluarea datelor, JavaScript în
-pagini, PostgreSQL, Vitest, ESLint și Docker Compose (D-013). Serverul Java nu e construit încă:
-deocamdată rulează unul mic în Node.js, care are doar `/health`.
+pagini, PostgreSQL și Docker Compose (D-013). Teste cu JUnit la server și Vitest la worker.
 
 ## Pornire locală
 
-Ai nevoie de Docker, iar pentru teste și de Node.js 26.
+Ai nevoie de Docker, iar pentru teste și de Node.js 26 și Java 25 (JDK).
 
 ```bash
 cp .env.example .env            # apoi completează POSTGRES_PASSWORD
 docker compose up -d            # baza de date, migrările, serverul și worker-ul
 curl http://localhost:3000/health
+curl http://localhost:3000/api/sensors
 docker compose logs -f worker   # ce măsurători se salvează
 ```
+
+Documentația API-ului: http://localhost:3000/swagger-ui.html
 
 Teste:
 
 ```bash
-npm ci
 docker compose up -d --wait db-test
-npm test
+npm ci && npm test              # worker-ul
+cd server && ./mvnw verify      # serverul
 ```
 
 ## Documente

@@ -9,12 +9,21 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+- C-001 · API-ul web: punctele de date și starea serverului · provided
 
 ---
 
 ## Provided
 
-_None yet._
+## C-001 · API-ul web: punctele de date și starea serverului
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Routes:** `GET /api/sensors` și `GET /health`.
+- **Interface:** `/api/sensors` întoarce o listă cu punctele active: `id`, `source`, `kind` (`measured` = măsurat de un senzor, `estimated` = estimat de model), `latitude`, `longitude` și `latest`, ultima valoare a fiecărui poluant (`pollutant`, `value` în µg/m³, `measuredAt` în UTC). Fără date, `latest` e o listă goală. `/health` întoarce 200 `{"status":"ok"}` sau 503 `{"status":"error"}` când baza de date nu merge.
+- **Docs:** generate din cod, la `/swagger-ui.html` și `/v3/api-docs`
+- **Consumers:** paginile aplicației (neconstruite încă)
+- **Evidence:** server/src/main/java/ro/calitateaaerului/SensorController.java, HealthController.java; testele SensorApiTest și HealthTest
+- **Source:** user · confidence high
 
 ## Consumed
 

@@ -120,5 +120,5 @@
 - **Rule:** Serverul web (API, login, roluri, alerte, raport) e în Java cu Spring Boot. Worker-ul care preia datele rămâne în JavaScript cu Node.js, iar paginile folosesc JavaScript în browser. Baza de date e PostgreSQL, cu SQL scris direct. Worker-ul e testat cu Vitest pe Postgres real și verificat cu ESLint. Local totul pornește cu Docker Compose.
 - **Why:** Vreau să folosesc Java și JavaScript, limbajele pe care le știu. Worker-ul merge deja, are teste și colectează datele cerute de fișa P06, deci nu se rescrie. Serverul din Node.js are doar `/health`, deci schimbarea costă puțin acum.
 - **Rejected:** totul în JavaScript (D-009): un singur limbaj, mai simplu, dar fără Java; totul în Java: ar însemna rescrierea worker-ului care merge.
-- **Evidence:** src/server.js (doar `/health`), src/worker.js; detaliile rămase deschise: Q-012
+- **Evidence:** server/ (serverul Java), src/worker.js; versiunile și bibliotecile: Q-012
 - **Source:** user · confidence high
