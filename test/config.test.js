@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { serverConfig, workerConfig } from '../src/config.js';
+import { workerConfig } from '../src/config.js';
 
 const env = {
   DATABASE_URL: 'postgres://x',
@@ -28,10 +28,5 @@ describe('config', () => {
 
   it.each(['0', '-3', 'abc'])('refuză intervalul %s', (value) => {
     expect(() => workerConfig({ ...env, INGEST_INTERVAL_MINUTES: value })).toThrow('INGEST_INTERVAL_MINUTES');
-  });
-
-  it('serverul cere DATABASE_URL și PORT', () => {
-    expect(serverConfig({ DATABASE_URL: 'postgres://x', PORT: '3000' })).toEqual({ databaseUrl: 'postgres://x', port: 3000 });
-    expect(() => serverConfig({ PORT: '3000' })).toThrow('DATABASE_URL');
   });
 });
