@@ -12,7 +12,7 @@ worker in Node.js (D-013). They never call each other. Hosting is open (Q-004).
 ## Parts
 | Part | Path | Responsibility | Talks to |
 |---|---|---|---|
-| Web server | `server/` | `/health` (also checks the database), `/api/sensors` and the generated API docs (C-001); only reads | database |
+| Web server | `server/` | `/health` (also checks the database), `/api/sensors` and the generated API docs (C-001); accounts and the admin page (D-014) | database |
 | Worker | `src/worker.js`, `src/ingest.js` | one independent loop per source (sensors every few minutes, Open-Meteo hourly); saves measurements and writes the journal | sources, database |
 | Source adapters | `src/sources/` | one file per source: request + pure function (API response → measurements) | Sensor.Community, Open-Meteo |
 | HTTP | `src/http.js` | JSON request: timeout, up to 3 attempts, longer pause each time; no retry on a bad request | — |
@@ -26,12 +26,17 @@ and are not saved. Each Open-Meteo request also covers the last 2 days, to fill 
 
 Browser → `SensorController` → `SensorRepository` (one SQL query) → JSON.
 
+Every request first passes `SecurityConfig`: public list, `/admin` for administrators, login for
+the rest. Sessions are kept in the server's memory, so a restart logs everyone out. A role
+changed in the database applies at the next login.
+
 ## State and storage
 | What | Where | Owner | Notes |
 |---|---|---|---|
 | `sensors` | PostgreSQL | migrations | the 4 sensors and the Open-Meteo point of D-011 (id 1, chosen by us); `source` supports D-007 |
 | `measurements` | PostgreSQL | worker | key: sensor + pollutant + time (UTC), so no duplicates; a changed value replaces the old one and sets `changed_at` (D-012) |
 | `ingestion_runs` | PostgreSQL | worker | journal: one row per sensor per run (saved, changed, error) |
+| `users` | PostgreSQL | web server | email, bcrypt hash and role; nothing else (D-008, D-014) |
 | `migrations` | PostgreSQL | `src/migrate.js` | which SQL files have run |
 
 ## Configuration
@@ -55,5 +60,6 @@ not decided (Q-004).
 
 ## Boundaries
 C-001: the web API (CONTRACTS.md). The worker owns the writes to `measurements` and
-`ingestion_runs`; the web server only reads them. The migrations in `migrations/` are the only
+`ingestion_runs`; the web server only
+reads them. The web server owns `users` and `sensors.active`. The migrations in `migrations/` are the only
 place where tables change.

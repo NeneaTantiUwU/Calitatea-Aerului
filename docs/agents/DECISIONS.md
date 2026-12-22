@@ -20,6 +20,7 @@
 - D-011 · Surse de date: senzori Sensor.Community și Open-Meteo
 - D-012 · Aceeași oră cu altă valoare: rămâne ultima
 - D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript
+- D-014 · Conturi și roluri: utilizator și administrator
 
 ---
 
@@ -118,7 +119,16 @@
 - **Status:** approved
 - **Date:** 2026-12-22
 - **Rule:** Serverul web (API, login, roluri, alerte, raport) e în Java cu Spring Boot. Worker-ul care preia datele rămâne în JavaScript cu Node.js, iar paginile folosesc JavaScript în browser. Baza de date e PostgreSQL, cu SQL scris direct. Worker-ul e testat cu Vitest pe Postgres real și verificat cu ESLint. Local totul pornește cu Docker Compose.
-- **Why:** Vreau să folosesc Java și JavaScript, limbajele pe care le știu. Worker-ul merge deja, are teste și colectează datele cerute de fișa P06, deci nu se rescrie. Serverul din Node.js are doar `/health`, deci schimbarea costă puțin acum.
+- **Why:** Știu JavaScript și vreau să înțeleg și concepte de Java, deci folosesc ambele limbaje. Worker-ul merge deja, are teste și colectează datele cerute de fișa P06, deci nu se rescrie. Serverul din Node.js are doar `/health`, deci schimbarea costă puțin acum.
 - **Rejected:** totul în JavaScript (D-009): un singur limbaj, mai simplu, dar fără Java; totul în Java: ar însemna rescrierea worker-ului care merge.
 - **Evidence:** server/ (serverul Java), src/worker.js; versiunile și bibliotecile: Q-012
+- **Source:** user · confidence high
+
+## D-014 · Conturi și roluri: utilizator și administrator
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** Datele despre aer se văd fără cont. Contul are doar email și parolă, de minimum 10 caractere. Sunt două roluri. Utilizatorul are cont pentru setările lui (D-004, D-005). Administratorul, în plus, oprește și pornește senzori și vede jurnalul preluărilor. Rolul se verifică pe server. Contul nou e mereu utilizator; administratorul se numește direct în baza de date.
+- **Why:** Fișa P06 cere minimum 2 roluri cu permisiuni diferite. Cerem doar emailul și parola pentru că nu colectăm date personale inutile (D-008). Numirea în baza de date înseamnă că nu există o parolă de administrator în cod.
+- **Rejected:** cont obligatoriu pentru a vedea aerul: o piedică pentru cineva care vrea doar să iasă la plimbare (D-002).
+- **Evidence:** migrations/003_users.sql, server/src/main/java/ro/calitateaaerului/SecurityConfig.java, testele AccountTest și AdminTest
 - **Source:** user · confidence high
