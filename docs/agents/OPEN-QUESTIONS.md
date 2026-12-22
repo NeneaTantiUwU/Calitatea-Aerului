@@ -77,7 +77,7 @@
 - **Status:** open
 - **Blocks:** alertele pentru evenimente grave.
 - **Who answers:** the project owner
-- **Context:** INTERVIEW.md, răspunsul 9 le cere; sursele din D-001 nu conțin această informație.
+- **Context:** INTERVIEW.md, răspunsul 9 le cere; sursele din D-011 nu conțin această informație.
 
 ## Q-011 · Cum se calculează scorul și la ce valori se schimbă culoarea cercului?
 - **Status:** answered

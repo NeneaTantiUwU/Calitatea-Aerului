@@ -36,9 +36,9 @@ tehnice (D-002). Cerințele vin dintr-un interviu real: [INTERVIEW.md](INTERVIEW
 | Sursa | Folosire | Atribuire |
 | ----- | -------- | --------- |
 | Sensor.Community, 4 senzori | date live | Date: Sensor.Community (senzori voluntari), licență DbCL v1.0 |
-| Stația EEA RO0075A | referință pe istoric, ianuarie–noiembrie 2026 | Date: ANPM, prin Agenția Europeană de Mediu (EEA), CC BY 4.0 |
+| Open-Meteo Air Quality | estimări orare din model (preluarea nu e construită încă) | Date: Open-Meteo.com, din prognoza CAMS (Copernicus), CC BY 4.0 |
 
-Datele live vin de la senzori voluntari și nu sunt măsurători oficiale. Detalii, licențe
+Datele vin de la senzori voluntari și dintr-un model, deci nu sunt măsurători oficiale. Detalii, licențe
 și restricții: [DATA.md](DATA.md).
 
 ## Tehnologii

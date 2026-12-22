@@ -25,7 +25,7 @@ and tried again at the next interval.
 ## State and storage
 | What | Where | Owner | Notes |
 |---|---|---|---|
-| `sensors` | PostgreSQL | migrations | the 4 sensors of D-001; `source` supports D-007 |
+| `sensors` | PostgreSQL | migrations | the 4 sensors of D-011; `source` supports D-007 |
 | `measurements` | PostgreSQL | worker | key: sensor + pollutant + time (UTC), so duplicates are ignored |
 | `migrations` | PostgreSQL | `src/migrate.js` | which SQL files have run |
 
