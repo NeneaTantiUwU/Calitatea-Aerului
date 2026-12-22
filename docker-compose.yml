@@ -20,11 +20,12 @@ services:
       db: { condition: service_healthy }
 
   web:
-    build: .
+    build: ./server
     environment:
-      <<: *db_env
-      PORT: 3000
-    ports: ["127.0.0.1:3000:3000"]
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/calitatea_aerului
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:3000:8080"]
     depends_on:
       migrate: { condition: service_completed_successfully }
     restart: unless-stopped

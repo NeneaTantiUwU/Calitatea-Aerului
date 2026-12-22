@@ -20,7 +20,7 @@
 - Q-009 · După câte ore fără date e considerat oprit un senzor?
 - Q-010 · Intră evenimentele grave (explozie, eveniment nuclear) în aplicație și din ce sursă?
 - Q-011 · Cum se calculează scorul și la ce valori se schimbă culoarea cercului? · _answered_
-- Q-012 · Ce versiuni și biblioteci folosește serverul Java?
+- Q-012 · Ce versiuni și biblioteci folosește serverul Java? · _answered_
 
 ---
 
@@ -88,7 +88,8 @@
 - **Answer:** 2026-12-21 · pragurile indicelui european, grupate în 3 culori: D-010.
 
 ## Q-012 · Ce versiuni și biblioteci folosește serverul Java?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** construirea serverului web în Java.
 - **Who answers:** the project owner
 - **Context:** D-013 stabilește Java cu Spring Boot. De ales la planul serverului: versiunile, unealta de build, cum se fac paginile, login-ul și testele.
+- **Answer:** 2026-12-22 · Java 25, Spring Boot 4.2.1, Maven cu wrapper, SQL direct prin `JdbcClient`, pagini cu Thymeleaf și JavaScript, login cu Spring Security (sesiuni, bcrypt), teste cu JUnit pe Postgres real (D-013).

@@ -16,10 +16,6 @@ export function databaseUrl(env) {
   return required(env, 'DATABASE_URL');
 }
 
-export function serverConfig(env) {
-  return { databaseUrl: databaseUrl(env), port: positiveNumber(env, 'PORT') };
-}
-
 export function workerConfig(env) {
   return {
     databaseUrl: databaseUrl(env),

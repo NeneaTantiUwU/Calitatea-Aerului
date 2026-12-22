@@ -78,12 +78,12 @@ without new evidence. A rejected proposal is added there with the reason.
 
 ## 1. What this repo is
 A web app that shows the current air quality in Cluj-Napoca (scope: `README.md`).
-Built so far: the worker that saves measurements from two sources, the database and `/health`. No screens
-yet. Hosting is not decided (Q-004).
+Built so far: the worker that saves measurements from two sources, the database, and
+the web server with `/health` and `/api/sensors`. No screens yet. Hosting is not decided (Q-004).
 
 ## 2. Stack and commands
-Node.js 26, Express, PostgreSQL 16, Vitest, ESLint, Docker Compose. D-013: the web server
-moves to Java with Spring Boot (not built yet; today it is `src/server.js`). Settings come
+Web server: Java 25, Spring Boot 4.2, Maven. Worker: Node.js 26, Vitest, ESLint. Both use
+PostgreSQL 16 and Docker Compose (D-013, Q-012). Settings come
 from `.env`; names and examples are in `.env.example`.
 
 ```bash
@@ -91,13 +91,16 @@ from `.env`; names and examples are in `.env.example`.
 # build:       docker compose build
 # run:         docker compose up -d            # db, migrations, web (localhost:3000), worker
 # worker logs: docker compose logs -f worker
-# test:        docker compose up -d --wait db-test && npm test
+# test db:     docker compose up -d --wait db-test   # needed by both test suites
+# test worker: npm test
+# test server: cd server && ./mvnw verify           # needs JDK 25
 # lint:        npm run lint
 # screenshot:  not set (Q-005)
 ```
 
 ## 3. Layout
-- `src/` — `server.js` (web), `worker.js` (one loop per source), `ingest.js` (saving and journal), `http.js` (request with retries), `migrate.js`, `config.js`.
+- `server/` — the Java web server: a controller per route group, a repository with the SQL.
+- `src/` — the worker: `worker.js` (one loop per source), `ingest.js` (saving and journal), `http.js` (request with retries), `migrate.js`, `config.js`.
 - `src/sources/` — one adapter per data source: `name` and `fetchMeasurements`.
 - `migrations/` — SQL files, run once each, in name order. Never edit one that has run; add a new file.
 - `test/` — Vitest; the database tests use the `db-test` service.
@@ -112,6 +115,7 @@ from `.env`; names and examples are in `.env.example`.
 Not decided (Q-004). Nothing is pushed, tagged or deployed without the user's go.
 
 ## 6. Definition of done
+- `./mvnw verify` passes in `server/`; compiler warnings fail the build.
 - `npm test`, `npm run lint` and `npm audit --audit-level=high` pass; so does CI.
 - `docker compose build` passes.
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md`.

@@ -6,4 +6,4 @@ RUN npm ci --omit=dev
 COPY migrations ./migrations
 COPY src ./src
 USER node
-CMD ["node", "src/server.js"]
+CMD ["node", "src/worker.js"]
