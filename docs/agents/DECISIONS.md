@@ -32,6 +32,7 @@
 - **Rejected:** OpenAQ (cere cheie API, nu trimite mail de confirmare inregistrare pe gmail); calitateaer.ro (incalcarea termenilor si conditiilor, nu pot intrerupe serverele cand colectez date).
 - **Evidence:** DATA.md (Sursa 1 și Sursa 2, verificate 2026-12-20)
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-22
 
 ## D-002 · Utilizatorii: adulți din Cluj-Napoca care ies la plimbare
 
@@ -86,6 +87,7 @@
 - **Why:** Persoana intervievată vrea să vadă sursa și are mai multă încredere în stațiile oficiale, iar datele live vin de la voluntari (D-001).
 - **Evidence:** INTERVIEW.md, răspunsul 12
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-22
 
 ## D-008 · Ce nu intră în aplicație
 
@@ -105,6 +107,7 @@
 - **Rejected:** Java cu Spring Boot (mai mult de învățat și tot cere JavaScript în pagină); React și Next.js (multe concepte noi pentru o aplicație cu puține ecrane).
 - **Evidence:** cerințele din Laboratorul 2 (CI)
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-22
 
 ## D-010 · Scorul și culorile cercului: după indicele european
 
@@ -114,3 +117,4 @@
 - **Why:** Pragurile sunt cele din indicele european, actualizat după recomandările OMS din 2021 și calculat pe valori orare. Cele 6 niveluri sunt grupate în cele 3 culori cerute în interviu: verde (bun, acceptabil), galben (moderat), roșu (rău, foarte rău, extrem de rău).
 - **Evidence:** EEA, Indicele european de calitate a aerului, https://airindex.eea.europa.eu/AQI/index.html (textul paginii citit prin motorul de căutare la 2026-12-21; pagina răspundea cu 503); INTERVIEW.md, răspunsul 7
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-22

@@ -3,7 +3,7 @@
 Aplicație web care arată cum e aerul acum în Cluj-Napoca, pe înțelesul tuturor.
 Proiect pentru Tehnologii Web II, ULBS.
 
-**Stare:** în lucru. Sunt stabilite datele, scope-ul și tehnologiile; codul nu e scris încă.
+**Stare:** în lucru. Worker-ul preia și salvează măsurătorile; ecranele nu există încă.
 
 ## Pentru cine
 
@@ -44,8 +44,26 @@ Datele live vin de la senzori voluntari și nu sunt măsurători oficiale. Detal
 ## Tehnologii
 
 Node.js cu Express, EJS, PostgreSQL, un worker Node.js pentru preluarea datelor, Vitest,
-ESLint și Docker Compose (D-009). Comenzile de instalare și pornire se adaugă odată cu
-primul cod.
+ESLint și Docker Compose (D-009).
+
+## Pornire locală
+
+Ai nevoie de Docker, iar pentru teste și de Node.js 26.
+
+```bash
+cp .env.example .env            # apoi completează POSTGRES_PASSWORD
+docker compose up -d            # baza de date, migrările, serverul și worker-ul
+curl http://localhost:3000/health
+docker compose logs -f worker   # ce măsurători se salvează
+```
+
+Teste:
+
+```bash
+npm ci
+docker compose up -d --wait db-test
+npm test
+```
 
 ## Documente
 
