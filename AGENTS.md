@@ -77,23 +77,28 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## 1. What this repo is
-A web app with a UI. The name is Romanian for "air quality".
-The repo is new: no code yet. Purpose, users and hosting are not decided (Q-001).
-Do not assume features from the name alone.
+A web app that shows the current air quality in Cluj-Napoca (scope: `README.md`).
+Built so far: the worker that saves measurements, the database and `/health`. No screens
+yet. Hosting is not decided (Q-004).
 
 ## 2. Stack and commands
-Not chosen yet (Q-002). Fill this section with the first plan that adds code.
+Node.js 26, Express, PostgreSQL 16, Vitest, ESLint, Docker Compose (D-009). Settings come
+from `.env`; names and examples are in `.env.example`.
 
 ```bash
-# install:     not set (Q-002)
-# build:       not set (Q-002)
-# run:         not set (Q-002)
-# test:        not set (Q-003)
-# lint/types:  not set (Q-002)
+# install:     npm ci
+# build:       docker compose build
+# run:         docker compose up -d            # db, migrations, web (localhost:3000), worker
+# worker logs: docker compose logs -f worker
+# test:        docker compose up -d --wait db-test && npm test
+# lint:        npm run lint
 # screenshot:  not set (Q-005)
 ```
 
 ## 3. Layout
+- `src/` — `server.js` (web), `worker.js` (ingest loop), `ingest.js`, `parse.js`, `migrate.js`, `config.js`.
+- `migrations/` — SQL files, run once each, in name order. Never edit one that has run; add a new file.
+- `test/` — Vitest; the database tests use the `db-test` service.
 - `docs/agents/` — the knowledge ledger (decisions, patterns, contracts, questions, architecture).
 - `docs/design/` — design guardrails, tokens, registry, mocks and screenshots.
 - `.claude/` — the `/plan` and `/build` skills and the planner/builder agents.
@@ -105,7 +110,7 @@ Not chosen yet (Q-002). Fill this section with the first plan that adds code.
 Not decided (Q-004). Nothing is pushed, tagged or deployed without the user's go.
 
 ## 6. Definition of done
-- The test command passes (not set yet: Q-003).
-- The build / type-check command passes (not set yet: Q-002).
+- `npm test`, `npm run lint` and `npm audit --audit-level=high` pass; so does CI.
+- `docker compose build` passes.
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md`.
 - New practices recorded as candidate patterns; open points recorded as Q- entries.

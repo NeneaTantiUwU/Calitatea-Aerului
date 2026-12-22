@@ -10,8 +10,8 @@
 
 ## Index
 - Q-001 · What does the app do, for whom, and where does it run?
-- Q-002 · Which stack and which install, build, run and lint commands?
-- Q-003 · Which test runner, and what is the test command?
+- Q-002 · Which stack and which install, build, run and lint commands? · _answered_
+- Q-003 · Which test runner, and what is the test command? · _answered_
 - Q-004 · How is the app released and deployed (branches, versioning, host)?
 - Q-005 · How do we screenshot this app?
 - Q-006 · What are the design tokens, and is there a design board or Figma file?
@@ -29,14 +29,16 @@
 - **Who answers:** the project owner
 
 ## Q-002 · Which stack and which install, build, run and lint commands?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** AGENTS.md section 2, the definition of done, the first code plan.
 - **Who answers:** the project owner
+- **Answer:** 2026-12-22 · tehnologiile sunt în D-009, comenzile în AGENTS.md, secțiunea 2.
 
 ## Q-003 · Which test runner, and what is the test command?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** tests-first in /build; the definition of done.
 - **Who answers:** the project owner
+- **Answer:** 2026-12-22 · Vitest (D-009); comanda e în AGENTS.md, secțiunea 2.
 
 ## Q-004 · How is the app released and deployed (branches, versioning, host)?
 - **Status:** open
@@ -75,7 +77,7 @@
 - **Status:** open
 - **Blocks:** alertele pentru evenimente grave.
 - **Who answers:** the project owner
-- **Context:** INTERVIEW.md, răspunsul 9 le cere; sursele din D-001 nu conțin această informație.
+- **Context:** INTERVIEW.md, răspunsul 9 le cere; sursele din D-011 nu conțin această informație.
 
 ## Q-011 · Cum se calculează scorul și la ce valori se schimbă culoarea cercului?
 - **Status:** answered

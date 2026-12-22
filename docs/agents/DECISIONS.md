@@ -9,8 +9,6 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-
-- D-001 · Surse de date: senzori Sensor.Community live, stația EEA ca referință pe istoric
 - D-002 · Utilizatorii: adulți din Cluj-Napoca care ies la plimbare
 - D-003 · Ecranul principal: cerc colorat cu scor și evoluția pe zi
 - D-004 · Locuri: locuința, parcurile apropiate, locația curentă
@@ -20,18 +18,9 @@
 - D-008 · Ce nu intră în aplicație
 - D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
 - D-010 · Scorul și culorile cercului: după indicele european
+- D-011 · Surse de date: senzori Sensor.Community și Open-Meteo
 
 ---
-
-## D-001 · Surse de date: senzori Sensor.Community live, stația EEA ca referință pe istoric
-
-- **Status:** approved
-- **Date:** 2026-12-20
-- **Rule:** Datele live vin de la senzorii Sensor.Community 93201,69696, 92577, 93198 din Cluj-Napoca. Referința oficială este stația EEA RO0075A (PM2.5, PM10), folosită pe istoric (ian–nov 2026).
-- **Why:** EEA e sursa oficială, fără cheie, în µg/m³, dar datele pentru Cluj se opresc pe 23.11.2026.
-- **Rejected:** OpenAQ (cere cheie API, nu trimite mail de confirmare inregistrare pe gmail); calitateaer.ro (incalcarea termenilor si conditiilor, nu pot intrerupe serverele cand colectez date).
-- **Evidence:** DATA.md (Sursa 1 și Sursa 2, verificate 2026-12-20)
-- **Source:** user · confidence high
 
 ## D-002 · Utilizatorii: adulți din Cluj-Napoca care ies la plimbare
 
@@ -82,8 +71,8 @@
 
 - **Status:** approved
 - **Date:** 2026-12-21
-- **Rule:** Lângă fiecare valoare apare sursa ei: senzor voluntar Sensor.Community sau stație oficială (EEA).
-- **Why:** Persoana intervievată vrea să vadă sursa și are mai multă încredere în stațiile oficiale, iar datele live vin de la voluntari (D-001).
+- **Rule:** Lângă fiecare valoare apare sursa ei: senzor voluntar Sensor.Community sau estimare din model (Open-Meteo).
+- **Why:** Persoana intervievată vrea să vadă sursa și are mai multă încredere în stațiile oficiale, iar datele noastre vin de la voluntari și dintr-un model (D-011).
 - **Evidence:** INTERVIEW.md, răspunsul 12
 - **Source:** user · confidence high
 
@@ -105,6 +94,7 @@
 - **Rejected:** Java cu Spring Boot (mai mult de învățat și tot cere JavaScript în pagină); React și Next.js (multe concepte noi pentru o aplicație cu puține ecrane).
 - **Evidence:** cerințele din Laboratorul 2 (CI)
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-22
 
 ## D-010 · Scorul și culorile cercului: după indicele european
 
@@ -113,4 +103,14 @@
 - **Rule:** Scorul e media pe ultima oră, în µg/m³, cu numele poluantului sub ea. Verde: PM2.5 până la 15 și PM10 până la 45. Galben: PM2.5 peste 15, până la 50, sau PM10 peste 45, până la 120. Roșu: PM2.5 peste 50 sau PM10 peste 120. Culoarea o dă poluantul cu nivelul mai rău, iar cercul îl arată pe acela.
 - **Why:** Pragurile sunt cele din indicele european, actualizat după recomandările OMS din 2021 și calculat pe valori orare. Cele 6 niveluri sunt grupate în cele 3 culori cerute în interviu: verde (bun, acceptabil), galben (moderat), roșu (rău, foarte rău, extrem de rău).
 - **Evidence:** EEA, Indicele european de calitate a aerului, https://airindex.eea.europa.eu/AQI/index.html (textul paginii citit prin motorul de căutare la 2026-12-21; pagina răspundea cu 503); INTERVIEW.md, răspunsul 7
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-22
+
+## D-011 · Surse de date: senzori Sensor.Community și Open-Meteo
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** Aplicația colectează automat din două surse: senzorii Sensor.Community 93201, 69696, 92577 și 93198 din Cluj-Napoca și Open-Meteo Air Quality pentru Cluj-Napoca. Valorile Open-Meteo apar ca estimări din model, nu ca măsurători.
+- **Why:** Fișa P06 cere minimum 2 surse colectate continuu. Datele EEA pentru Cluj s-au oprit pe 2026-11-23. Open-Meteo e în lista de surse din fișă, merge fără cheie și are date la zi.
+- **Rejected:** EEA (fără date noi din 2026-11-23); OpenAQ (cere cheie API); calitateaer.ro (condițiile de utilizare, vezi D-001).
+- **Evidence:** DATA.md (Sursa 1, Sursa 2 și „Surse verificate și nefolosite”)
 - **Source:** user · confidence high

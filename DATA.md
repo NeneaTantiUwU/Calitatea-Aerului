@@ -1,67 +1,33 @@
-## Sursa 1: EEA (date ANPM raportate la Agenția Europeană de Mediu, Cluj-Napoca)
+## Sursa 1: Open-Meteo Air Quality (Cluj-Napoca)
 
-EEA este sursa oficială la care ANPM raportează datele stațiilor, nu cere cheie API și dă valori în µg/m³, cu istoric orar.
+Open-Meteo dă valori orare pentru PM2.5, PM10, NO₂ și O₃, fără cheie API. **Nu sunt
+măsurători**, ci estimări dintr-un model european de prognoză (CAMS). Aplicația trebuie să
+spună asta lângă fiecare valoare.
 
-- Serviciu: EEA Air Quality Download Service
-  - lista fișierelor: `POST https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/urls`
-    cu `countries: ["RO"]`, `cities: ["Cluj-Napoca"]`, `pollutants: ["PM2.5", "PM10"]`,
-    `dataset: 1`, `aggregationType: "hour"`
-  - fișierele: Parquet, câte unul pe stație și poluant, în
-    `https://eeadmz1batchservice02.blob.core.windows.net/airquality-p/RO/`
-- Coloane: Samplingpoint, Pollutant, Start, End, Value, Unit, AggType, Validity,
-  Verification, ResultTime, DataCapture, FkObservationLog
-- Unitate: ug.m-3 (µg/m³), valori orare; `Validity = 1` valid, `-1` invalid
-- Data verificării: 2026-12-20 (stații, date); 2026-12-21 (prospețime, restricții)
-
-Stațiile din Cluj-Napoca (valori orare 2026-01-01 → 2026-11-23):
-
-| Stația (cod EEA) | PM10 | PM2.5 | Ore valide (PM10) | Ore invalide |
-| ---------------- | ---- | ----- | ----------------- | ------------ |
-| RO0073A          | da   | nu    | 7385              | 448          |
-| RO0074A          | da   | da    | 7703              | 130          |
-| RO0075A          | da   | da    | 7715              | 118          |
-| RO0076A          | da   | nu    | 7249              | 584          |
-
-- Stația propusă pentru comparație: **RO0075A**. Măsoară PM2.5 și PM10 și are cele
-  mai multe ore valide (7715). Rezervă: RO0074A. De aflat ce stație ANPM (CJ-…) este
-  RO0075A și unde e: lista de stații EEA (PanEuropean_metadata.csv) a răspuns cu
-  HTTP 403 la 2026-12-20, iar pagina de metadate EEA tot cu 403 la 2026-12-21, la
-  cereri automate. De căutat manual, în browser, codul RO0075A pe
-  https://discomap.eea.europa.eu/App/AQViewer/index.html?fqn=Airquality_Dissem.b2g.measurements
-- Folosire: referință pe **istoric** (2026-01-01 → 2026-11-23), pentru comparația și
-  corecția senzorilor. Dacă fluxul EEA repornește, aplicația preia și datele noi.
-- **Prospețime:** la 2026-12-20 și din nou la 2026-12-21, ultima valoare validă este din 2026-11-23 08:00
-  (ResultTime 2026-11-23 09:02:29), la toate stațiile. Datele EEA „la zi” pentru
-  Cluj nu s-au mai actualizat de atunci.
-- Link termeni/licenta: https://www.eea.europa.eu/en/legal-notice
-- Licenta/conditii: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cu atribuirea sursei
-- Atribuire in aplicatie: "Date: ANPM, prin Agenția Europeană de Mediu (EEA)"
-- Restrictii (din ghidul oficial EEA „How to use Air Quality Downloads”, mai 2026,
-  https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf):
-  1. **Mărimea unei descărcări.** O singură cerere poate aduce cel mult 600 MB de date.
-     Dacă cererea e mai mare, EEA trimite doar o parte și răspunde cu codul 206
-     („conținut parțial”) în loc de 200 („totul e în regulă”). Datele din Cluj au
-     câțiva MB, deci limita nu ne afectează. EEA nu publică o limită de cereri pe
-     minut sau pe zi.
-  2. **Cum se cer datele dintr-un program.** EEA poate da datele ca arhivă sau ca listă
-     de link-uri, câte unul pentru fiecare fișier. Pentru programe recomandă lista de
-     link-uri (cererea `ParquetFile/urls`), pe care o numește „cea mai stabilă”.
-  3. **Identificarea.** La fiecare cerere se pot trimite, opțional, o adresă de email
-     (ca EEA să ne poată contacta dacă programul face probleme) și de unde vine cererea
-     (de exemplu „API” sau „Custom script”). Nu sunt obligatorii, doar recomandate.
-  4. **Date neverificate.** Folosim datele „la zi” (setul E2a), trimise de ANPM pe măsură
-     ce stațiile măsoară. Nu sunt încă verificate oficial, deci pot conține erori.
-     Varianta verificată (setul E1a) apare abia în anul următor, iar unele valori se pot
-     schimba atunci.
-  5. **Ora.** EEA dă orele în ora universală plus o oră (UTC+1). Senzorii
-     Sensor.Community dau orele în ora universală (UTC; verificat, vezi Sursa 2,
-     punctul 8). Aceeași „ora 10:00” înseamnă deci momente diferite în cele două
-     surse, la o oră distanță. Orele trebuie aduse la aceeași referință înainte de
-     comparație, altfel comparăm ore decalate.
-  6. **Proprietarul datelor.** EEA nu măsoară nimic: doar publică datele primite de la
-     ANPM. Conform politicii EEA, datele primite de la alții pot avea condiții proprii
-     (https://www.eea.europa.eu/legal/eea-data-policy). De aceea atribuirea numește
-     ANPM ca sursă, nu doar EEA.
+- API: `https://air-quality-api.open-meteo.com/v1/air-quality`, cu `latitude=46.77`,
+  `longitude=23.59`, `hourly=pm10,pm2_5`, `timezone=GMT`
+- Rezoluție: aproximativ 11 km, deci practic o singură valoare pentru tot orașul
+- Unitate: µg/m³; ora: UTC
+- Istoric: `past_days`, cel mult 92 de zile
+- Data verificării: 2026-12-22 (la 10:00 UTC avea valoarea orei curente: PM2.5 19,6;
+  PM10 23,7)
+- Documentație: https://open-meteo.com/en/docs/air-quality-api
+- Link termeni/licenta: https://open-meteo.com/en/terms și https://open-meteo.com/en/licence
+- Licenta/conditii: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cu
+  atribuirea sursei
+- Atribuire in aplicatie: "Date: Open-Meteo.com, din prognoza CAMS European air quality
+  forecasts, ENSEMBLE data (Copernicus)", cu link spre https://open-meteo.com/, lângă
+  locul unde apar datele
+- Restrictii:
+  1. **Doar necomercial.** Varianta gratuită nu e permisă în aplicații cu reclame sau
+     abonamente. Aplicația nu are reclame (D-008).
+  2. **Număr de cereri.** Sub 10.000 pe zi, 5.000 pe oră și 600 pe minut. O cerere pe
+     oră e mult sub limită.
+  3. **Actualizare.** Modelul se recalculează o dată sau de două ori pe zi (documentația
+     spune ambele), deci nu are rost să cerem des.
+  4. **Valoarea e pentru ora exactă**, nu media orei. Contează la comparația cu senzorii.
+  5. **Fără garanții.** Serviciul poate avea erori sau întreruperi. Documentația nu spune
+     dacă valorile trecute se pot schimba.
 
 ## Sursa 2: Sensor.Community (Cluj-Napoca, senzorii 93201, 69696, 92577, 93198)
 
@@ -75,9 +41,8 @@ Stațiile din Cluj-Napoca (valori orare 2026-01-01 → 2026-11-23):
 Toți patru sunt montați afară (`indoor=0`) și au date în arhivă în toate cele 10 zile
 verificate între 2026-10-25 și 2026-12-18.
 
-Suprapunerea cu stația EEA: toți patru au fișier în arhivă în fiecare din cele 32 de
-zile verificate (5, 15 și 25 ale fiecărei luni, 2026-01-05 → 2026-11-15), deci acoperă
-toată perioada cu date EEA (ianuarie–noiembrie 2026).
+Istoric: toți patru au fișier în arhivă în fiecare din cele 32 de zile verificate (5, 15 și
+25 ale fiecărei luni, 2026-01-05 → 2026-11-15).
 
 - API date curente: https://data.sensor.community/airrohr/v1/sensor/{id}/
 - Arhivă zilnică (CSV): https://archive.sensor.community/YYYY-MM-DD/
@@ -121,3 +86,9 @@ toată perioada cu date EEA (ianuarie–noiembrie 2026).
      din 2026-12-20 al senzorului 90706 conține exact orele date de API în acea zi
      (18:03:52 și 18:06:20). Arhiva scrie ora fără marcajul „Z”, deci la import o
      tratăm explicit ca UTC.
+
+## Surse verificate și nefolosite
+
+- **EEA (stațiile oficiale ANPM din Cluj-Napoca):** datele „la zi” se opresc la 2026-11-23
+  08:00 pentru toate cele 4 stații (RO0073A–RO0076A), verificat la 2026-12-20, 12-21 și
+  12-22. Nu poate fi colectată continuu, deci a fost înlocuită cu Open-Meteo (D-011).
