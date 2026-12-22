@@ -19,6 +19,7 @@
 - D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL
 - D-010 · Scorul și culorile cercului: după indicele european
 - D-011 · Surse de date: senzori Sensor.Community și Open-Meteo
+- D-012 · Aceeași oră cu altă valoare: rămâne ultima
 
 ---
 
@@ -113,4 +114,13 @@
 - **Why:** Fișa P06 cere minimum 2 surse colectate continuu. Datele EEA pentru Cluj s-au oprit pe 2026-11-23. Open-Meteo e în lista de surse din fișă, merge fără cheie și are date la zi.
 - **Rejected:** EEA (fără date noi din 2026-11-23); OpenAQ (cere cheie API); calitateaer.ro (condițiile de utilizare, vezi D-001).
 - **Evidence:** DATA.md (Sursa 1, Sursa 2 și „Surse verificate și nefolosite”)
+- **Source:** user · confidence high
+
+## D-012 · Aceeași oră cu altă valoare: rămâne ultima
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** Dacă o sursă trimite din nou aceeași oră cu altă valoare, păstrăm ultima valoare primită. Măsurătoarea reține când s-a schimbat (`changed_at`), iar jurnalul preluărilor (`ingestion_runs`) câte s-au schimbat.
+- **Why:** Modelul Open-Meteo se recalculează cel puțin o dată pe zi, deci ultima valoare ar trebui să fie cea mai bună estimare. Schimbarea rămâne vizibilă, nu ascunsă.
+- **Rejected:** păstrarea primei valori (regula de până acum): ar rămâne în bază estimări depășite.
+- **Evidence:** src/ingest.js, migrations/002_open_meteo.sql, test/ingest.test.js
 - **Source:** user · confidence high

@@ -13,20 +13,23 @@ database. Hosting is open (Q-004).
 | Part | Path | Responsibility | Talks to |
 |---|---|---|---|
 | Web server | `src/server.js` | `/health` (also checks the database) | database |
-| Worker | `src/worker.js`, `src/ingest.js` | every few minutes, fetches each active sensor and saves new measurements | Sensor.Community, database |
-| Parser | `src/parse.js` | pure function: API response → measurements | — |
+| Worker | `src/worker.js`, `src/ingest.js` | one independent loop per source (sensors every few minutes, Open-Meteo hourly); saves measurements and writes the journal | sources, database |
+| Source adapters | `src/sources/` | one file per source: request + pure function (API response → measurements) | Sensor.Community, Open-Meteo |
+| HTTP | `src/http.js` | JSON request: timeout, up to 3 attempts, longer pause each time; no retry on a bad request | — |
 | Migrations | `src/migrate.js`, `migrations/` | create the tables; run before web and worker start | database |
 
 ## Data flow
-Sensor.Community API → worker (`fetchSensor` → `parseMeasurements` → `saveMeasurements`) →
-`measurements` table. One failing sensor does not stop the others; a failed run is logged
-and tried again at the next interval.
+Source API → adapter (`fetchMeasurements`) → `saveMeasurements` → `measurements` table, then
+one row in `ingestion_runs`, also when it failed. One failing sensor or source does not stop
+the others; it is tried again at the next interval. Future hours from Open-Meteo are forecast
+and are not saved. Each Open-Meteo request also covers the last 2 days, to fill gaps.
 
 ## State and storage
 | What | Where | Owner | Notes |
 |---|---|---|---|
-| `sensors` | PostgreSQL | migrations | the 4 sensors of D-011; `source` supports D-007 |
-| `measurements` | PostgreSQL | worker | key: sensor + pollutant + time (UTC), so duplicates are ignored |
+| `sensors` | PostgreSQL | migrations | the 4 sensors and the Open-Meteo point of D-011 (id 1, chosen by us); `source` supports D-007 |
+| `measurements` | PostgreSQL | worker | key: sensor + pollutant + time (UTC), so no duplicates; a changed value replaces the old one and sets `changed_at` (D-012) |
+| `ingestion_runs` | PostgreSQL | worker | journal: one row per sensor per run (saved, changed, error) |
 | `migrations` | PostgreSQL | `src/migrate.js` | which SQL files have run |
 
 ## Configuration
