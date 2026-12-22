@@ -1,3 +1,5 @@
+import { getJson } from '../http.js';
+
 /** Numele poluanților în API-ul Sensor.Community. Celelalte valori (P0, P4, N1…) nu ne trebuie. */
 const POLLUTANTS = { P1: 'PM10', P2: 'PM2.5' };
 
@@ -29,3 +31,16 @@ export function parseMeasurements(readings) {
   }
   return measurements;
 }
+
+/** Cere măsurătorile din ultimele 5 minute ale unui senzor. */
+export function fetchSensor(sensorId, config, fetch) {
+  return getJson(`${config.baseUrl}/sensor/${sensorId}/`, config, fetch);
+}
+
+export const sensorCommunity = {
+  name: 'Sensor.Community',
+
+  async fetchMeasurements({ id }, config, fetch) {
+    return parseMeasurements(await fetchSensor(id, config, fetch));
+  },
+};

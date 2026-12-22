@@ -1,43 +1,51 @@
-import { parseMeasurements } from './parse.js';
-
-/** Cere de la Sensor.Community măsurătorile din ultimele 5 minute ale unui senzor. */
-export async function fetchSensor(sensorId, { baseUrl, userAgent, timeoutMs }, fetch = globalThis.fetch) {
-  const response = await fetch(`${baseUrl}/sensor/${sensorId}/`, {
-    headers: { 'User-Agent': userAgent },
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  if (!response.ok) throw new Error(`Sensor.Community a răspuns cu HTTP ${response.status}`);
-  return response.json();
-}
-
-/** Salvează măsurătorile noi și întoarce câte au fost. Cele deja salvate se ignoră. */
+/**
+ * Salvează măsurătorile și întoarce câte sunt noi și câte s-au schimbat.
+ * Dacă ora există deja cu altă valoare, rămâne ultima primită (D-012).
+ */
 export async function saveMeasurements(pool, sensorId, measurements) {
-  if (measurements.length === 0) return 0;
-  const result = await pool.query(
+  // Postgres refuză să actualizeze același rând de două ori într-o comandă, deci scoatem dublurile aici.
+  const unique = [...new Map(measurements.map((m) => [`${m.pollutant} ${m.measuredAt.getTime()}`, m])).values()];
+  const { rows } = await pool.query(
     `INSERT INTO measurements (sensor_id, pollutant, value, measured_at)
      SELECT $1, * FROM unnest($2::text[], $3::numeric[], $4::timestamptz[])
-     ON CONFLICT DO NOTHING`,
+     ON CONFLICT (sensor_id, pollutant, measured_at) DO UPDATE
+       SET value = EXCLUDED.value, changed_at = now()
+       WHERE measurements.value <> EXCLUDED.value
+     RETURNING changed_at IS NULL AS is_new`,
     [
       sensorId,
-      measurements.map((m) => m.pollutant),
-      measurements.map((m) => m.value),
-      measurements.map((m) => m.measuredAt),
+      unique.map((m) => m.pollutant),
+      unique.map((m) => m.value),
+      unique.map((m) => m.measuredAt),
     ],
   );
-  return result.rowCount;
+  const saved = rows.filter((row) => row.is_new).length;
+  return { saved, changed: rows.length - saved };
 }
 
-/** Preia datele tuturor senzorilor activi, pe rând. Eroarea unuia nu îi oprește pe ceilalți. */
-export async function ingestAll(pool, config, fetch) {
-  const { rows } = await pool.query('SELECT id FROM sensors WHERE active ORDER BY id');
+/**
+ * Preia datele tuturor senzorilor activi ai unei surse, pe rând, și scrie fiecare încercare
+ * în jurnal. Eroarea unuia nu îi oprește pe ceilalți.
+ */
+export async function ingestSource(pool, source, config, fetch) {
+  const { rows: sensors } = await pool.query(
+    'SELECT id, latitude, longitude FROM sensors WHERE active AND source = $1 ORDER BY id',
+    [source.name],
+  );
   const results = [];
-  for (const { id: sensorId } of rows) {
+  for (const sensor of sensors) {
+    const startedAt = new Date();
+    let result;
     try {
-      const measurements = parseMeasurements(await fetchSensor(sensorId, config, fetch));
-      results.push({ sensorId, saved: await saveMeasurements(pool, sensorId, measurements) });
+      result = await saveMeasurements(pool, sensor.id, await source.fetchMeasurements(sensor, config, fetch));
     } catch (error) {
-      results.push({ sensorId, error: error.message });
+      result = { saved: 0, changed: 0, error: error.message };
     }
+    await pool.query(
+      'INSERT INTO ingestion_runs (sensor_id, started_at, saved, changed, error) VALUES ($1, $2, $3, $4, $5)',
+      [sensor.id, startedAt, result.saved, result.changed, result.error],
+    );
+    results.push({ sensorId: sensor.id, ...result });
   }
   return results;
 }
