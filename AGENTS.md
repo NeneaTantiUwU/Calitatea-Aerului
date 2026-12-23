@@ -80,7 +80,8 @@ without new evidence. A rejected proposal is added there with the reason.
 A web app that shows the current air quality in Cluj-Napoca (scope: `README.md`).
 Built so far: the worker that saves measurements from two sources, the database, and
 the web server with `/health`, `/api/sensors`, accounts with two roles and the admin page.
-These pages are unstyled until the design is decided (Q-006). No main screen yet. Hosting is not decided (Q-004).
+These pages are unstyled until the design is decided (Q-006). No main screen yet. It runs on
+one server, behind Caddy (D-015).
 
 ## 2. Stack and commands
 Web server: Java 25, Spring Boot 4.2, Maven. Worker: Node.js 26, Vitest, ESLint. Both use
@@ -114,7 +115,7 @@ from `.env`; names and examples are in `.env.example`.
 - Never put a real person's account in a test or a seed.
 
 ## 5. Release
-Not decided (Q-004). Nothing is pushed, tagged or deployed without the user's go.
+By hand, from `main`: `docs/DEPLOY.md`, then `scripts/smoke.sh` (D-015). Nothing is pushed, tagged or deployed without the user's go.
 
 ## 6. Definition of done
 - `./mvnw verify` passes in `server/`; compiler warnings fail the build.

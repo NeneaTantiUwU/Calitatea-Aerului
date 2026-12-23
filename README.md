@@ -76,6 +76,11 @@ npm ci && npm test              # worker-ul
 cd server && ./mvnw verify      # serverul
 ```
 
+## Publicare
+
+Aplicația rulează pe un server, în spatele lui Caddy, care se ocupă de HTTPS. Pașii sunt în
+[docs/DEPLOY.md](docs/DEPLOY.md), iar `scripts/smoke.sh https://adresa` verifică aplicația publicată.
+
 ## Documente
 
 - [INTERVIEW.md](INTERVIEW.md): interviul cu utilizatorii

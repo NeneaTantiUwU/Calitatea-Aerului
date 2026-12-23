@@ -21,6 +21,7 @@
 - D-012 · Aceeași oră cu altă valoare: rămâne ultima
 - D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript
 - D-014 · Conturi și roluri: utilizator și administrator
+- D-015 · Găzduire: server Contabo, cu Docker Compose și Caddy
 
 ---
 
@@ -131,4 +132,13 @@
 - **Why:** Fișa P06 cere minimum 2 roluri cu permisiuni diferite. Cerem doar emailul și parola pentru că nu colectăm date personale inutile (D-008). Numirea în baza de date înseamnă că nu există o parolă de administrator în cod.
 - **Rejected:** cont obligatoriu pentru a vedea aerul: o piedică pentru cineva care vrea doar să iasă la plimbare (D-002).
 - **Evidence:** migrations/003_users.sql, server/src/main/java/ro/calitateaaerului/SecurityConfig.java, testele AccountTest și AdminTest
+- **Source:** user · confidence high
+
+## D-015 · Găzduire: server Contabo, cu Docker Compose și Caddy
+- **Status:** approved
+- **Date:** 2026-12-23
+- **Rule:** Aplicația rulează pe un server Contabo din Uniunea Europeană, cu Ubuntu și același Docker Compose ca local. Caddy primește vizitatorii prin HTTPS și îi trimite la aplicație. Programele și baza de date nu se văd direct din internet. Pe același server va sta și proiectul din Runda 2.
+- **Why:** Colectarea trebuie să meargă non-stop. Pe laptop s-a oprit de trei ori în prima zi, în total aproape 18 ore. Un singur server la aproape 8 € pe lună ține toate programele ambelor proiecte.
+- **Rejected:** Render cu Neon: gratuit, site-ul adoarme după 15 minute fără vizite, programul de colectare nu are plan gratuit, iar baza de date are ore limitate; plătit, costă mai mult decât serverul. Hetzner și OVH: modelele ieftine nu erau disponibile pe 23 decembrie 2026.
+- **Evidence:** deploy/Caddyfile, docs/DEPLOY.md, scripts/smoke.sh, testul ProxyTest
 - **Source:** user · confidence high
