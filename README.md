@@ -78,6 +78,8 @@ cd server && ./mvnw verify      # serverul
 
 ## Publicare
 
+Adresa: https://aer-cluj.duckdns.org
+
 Aplicația rulează pe un server, în spatele lui Caddy, care se ocupă de HTTPS. Pașii sunt în
 [docs/DEPLOY.md](docs/DEPLOY.md), iar `scripts/smoke.sh https://adresa` verifică aplicația publicată.
 

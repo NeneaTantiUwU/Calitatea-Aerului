@@ -49,7 +49,7 @@ docker compose up -d --build
 Migrările rulează singure, înainte de server și de worker. Apoi, de pe laptop:
 
 ```bash
-scripts/smoke.sh https://adresa
+scripts/smoke.sh https://aer-cluj.duckdns.org
 ```
 
 ## Dacă versiunea nouă nu merge
