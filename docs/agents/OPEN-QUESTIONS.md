@@ -44,6 +44,7 @@
 ## Q-004 · How is the app released and deployed (branches, versioning, host)?
 - **Status:** open
 - **Blocks:** AGENTS.md section 5.
+- **Context:** Găzduirea e hotărâtă în D-015, iar publicarea se face din `main` (docs/DEPLOY.md). Rămâne de hotărât dacă versiunile se numerotează.
 - **Who answers:** the project owner
 
 ## Q-005 · How do we screenshot this app?

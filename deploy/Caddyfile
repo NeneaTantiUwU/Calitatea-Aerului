@@ -1,0 +1,5 @@
+# Pe server: /etc/caddy/Caddyfile. Caddy obține și reînnoiește singur certificatul HTTPS.
+aer-cluj.duckdns.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}

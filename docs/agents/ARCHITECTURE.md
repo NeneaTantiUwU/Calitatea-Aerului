@@ -7,7 +7,8 @@
 
 ## Overview
 Two programs share one PostgreSQL database: a web server in Java with Spring Boot and a
-worker in Node.js (D-013). They never call each other. Hosting is open (Q-004).
+worker in Node.js (D-013). They never call each other. In production both run on
+one server, behind Caddy, which handles HTTPS (D-015).
 
 ## Parts
 | Part | Path | Responsibility | Talks to |
@@ -55,8 +56,8 @@ changed in the database applies at the next login.
 <!-- names only, never values -->
 
 ## Build, deploy, runtime
-Docker Compose locally (AGENTS.md section 2); CI in `.github/workflows/ci.yml`. Deploy is
-not decided (Q-004).
+Docker Compose locally (AGENTS.md section 2) and on the server; CI in
+`.github/workflows/ci.yml`. Deploy is manual, from `main`: `docs/DEPLOY.md` (D-015).
 
 ## Boundaries
 C-001: the web API (CONTRACTS.md). The worker owns the writes to `measurements` and
