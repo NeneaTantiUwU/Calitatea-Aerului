@@ -1,20 +1,16 @@
 package ro.calitateaaerului;
 
+import java.sql.SQLException;
 import java.util.Locale;
 import java.util.Optional;
-import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.stereotype.Repository;
 
-@Repository
-class UserRepository {
+/** Conturile din baza de date. */
+final class UserRepository {
 
-    record Account(String email, String passwordHash, String role) {
-    }
+    private final Database database;
 
-    private final JdbcClient jdbc;
-
-    UserRepository(JdbcClient jdbc) {
-        this.jdbc = jdbc;
+    UserRepository(Database database) {
+        this.database = database;
     }
 
     /** „ Ana@Example.com” și „ana@example.com” sunt același cont. */
@@ -22,17 +18,15 @@ class UserRepository {
         return email.strip().toLowerCase(Locale.ROOT);
     }
 
-    Optional<Account> findByEmail(String email) {
-        return jdbc.sql("SELECT email, password_hash, role FROM users WHERE email = ?")
-                .param(email)
-                .query(Account.class)
-                .optional();
+    Optional<Account> findByEmail(String email) throws SQLException {
+        return database.query("SELECT email, password_hash, role FROM users WHERE email = ?",
+                row -> new Account(row.getString("email"), row.getString("password_hash"), row.getString("role")),
+                email).stream().findFirst();
     }
 
     /** Creează un cont de utilizator. Întoarce false dacă emailul e folosit deja. */
-    boolean create(String email, String passwordHash) {
-        return jdbc.sql("INSERT INTO users (email, password_hash) VALUES (?, ?) ON CONFLICT (email) DO NOTHING")
-                .params(email, passwordHash)
-                .update() == 1;
+    boolean create(String email, String passwordHash) throws SQLException {
+        return database.update("INSERT INTO users (email, password_hash) VALUES (?, ?) ON CONFLICT (email) DO NOTHING",
+                email, passwordHash) == 1;
     }
 }

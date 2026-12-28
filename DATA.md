@@ -78,7 +78,9 @@ Istoric: toți patru au fișier în arhivă în fiecare din cele 32 de zile veri
      măsurătoare, nici pentru Cluj, nici la nivel global, iar arhiva nu a răspuns
      deloc. Serviciul funcționa din nou la 12:56 UTC. Aplicația trebuie deci să meargă
      și fără date noi: păstrează ultimele valori, arată de când sunt și reia importul
-     când serviciul revine.
+     când serviciul revine. S-a repetat pe 2026-12-24, între 07:14 și 10:39 UTC, și pe
+     2026-12-25, între 02:02 și 10:15 UTC: API-ul a dat liste goale pentru toți cei 4 senzori,
+     iar orele lipsesc și din arhivă, deci golurile nu se pot recupera.
   8. **Ora.** Orele sunt în ora universală (UTC), atât în API, cât și în arhivă.
      Verificat pe 2026-12-21, la 12:56 UTC: ultimele măsurători ale senzorilor 93201,
      69696, 92577 și 93198 erau cu 0,2–3 minute în urma orei UTC (în ora României

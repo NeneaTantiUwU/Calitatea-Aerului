@@ -1,0 +1,249 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Calitatea aerului în Cluj-Napoca",
+    "version": "0.1.0",
+    "description": "Date publice, fără cont. Orele sunt în UTC, iar valorile în µg/m³."
+  },
+  "paths": {
+    "/api/sensors": {
+      "get": {
+        "summary": "Punctele de date active, cu ultima valoare a fiecărui poluant",
+        "responses": {
+          "200": {
+            "description": "Lista punctelor. Fără date, „latest” e o listă goală.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Sensor"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sensors/{id}/averages": {
+      "get": {
+        "summary": "Mediile unui senzor pe ultimele ore încheiate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "description": "Câte zile",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                7,
+                30
+              ],
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Câte o serie pentru fiecare poluant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Averages"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "„days” nu e 1, 7 sau 30"
+          },
+          "404": {
+            "description": "Senzorul nu există"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Starea serverului și a bazei de date",
+        "responses": {
+          "200": {
+            "description": "{\"status\":\"ok\"}"
+          },
+          "503": {
+            "description": "{\"status\":\"error\"}: baza de date nu răspunde"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Sensor": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "kind",
+          "latitude",
+          "longitude",
+          "latest"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 93201
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Sensor.Community",
+              "Open-Meteo"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "measured",
+              "estimated"
+            ],
+            "description": "Măsurat de un senzor sau estimat de model"
+          },
+          "latitude": {
+            "type": "number",
+            "example": 46.7671
+          },
+          "longitude": {
+            "type": "number",
+            "example": 23.5964
+          },
+          "latest": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "pollutant",
+                "value",
+                "measuredAt"
+              ],
+              "properties": {
+                "pollutant": {
+                  "$ref": "#/components/schemas/Pollutant"
+                },
+                "value": {
+                  "type": "number",
+                  "example": 12.5
+                },
+                "measuredAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Pollutant": {
+        "type": "string",
+        "enum": [
+          "PM10",
+          "PM2.5"
+        ]
+      },
+      "Averages": {
+        "type": "object",
+        "required": [
+          "sensorId",
+          "days",
+          "pollutants"
+        ],
+        "properties": {
+          "sensorId": {
+            "type": "integer"
+          },
+          "days": {
+            "type": "integer"
+          },
+          "pollutants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "pollutant",
+                "last24Hours",
+                "hours"
+              ],
+              "properties": {
+                "pollutant": {
+                  "$ref": "#/components/schemas/Pollutant"
+                },
+                "last24Hours": {
+                  "type": "object",
+                  "properties": {
+                    "average": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "description": "Media ultimelor 24 de ore; null dacă sunt sub 18 ore valide"
+                    },
+                    "validHours": {
+                      "type": "integer",
+                      "description": "Câte dintre cele 24 de ore sunt valide"
+                    }
+                  }
+                },
+                "hours": {
+                  "type": "array",
+                  "description": "Toate orele perioadei, și cele lipsă",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "hour": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Începutul orei"
+                      },
+                      "average": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Media orei; null dacă datele acoperă sub 75% din ea"
+                      },
+                      "coverage": {
+                        "type": "integer",
+                        "description": "Cât din oră e acoperit, în procente"
+                      },
+                      "suspect": {
+                        "type": "integer",
+                        "description": "Măsurători suspecte, care nu au intrat în medie"
+                      },
+                      "last24Hours": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Media celor 24 de ore care se termină cu aceasta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

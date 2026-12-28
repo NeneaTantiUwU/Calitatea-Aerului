@@ -1,101 +1,101 @@
 package ro.calitateaaerului;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.not;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static ro.calitateaaerului.TestApp.location;
 
-import javax.sql.DataSource;
+import com.jayway.jsonpath.JsonPath;
+import java.net.http.HttpResponse;
+import java.util.List;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
-import org.springframework.test.web.servlet.request.RequestPostProcessor;
+import ro.calitateaaerului.TestApp.Browser;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@ActiveProfiles("test")
 class AdminTest {
 
-    private static final RequestPostProcessor ADMIN = user("admin@example.com").roles("ADMIN");
-    private static final RequestPostProcessor USER = user("ana@example.com").roles("USER");
-
-    @Autowired
-    MockMvc mvc;
-    @Autowired
-    JdbcClient jdbc;
+    TestApp app;
+    Browser visitor;
+    Browser user;
+    Browser admin;
 
     @BeforeEach
-    void emptyDatabase(@Autowired DataSource dataSource) throws Exception {
-        TestDatabase.reset(dataSource);
+    void start() throws Exception {
+        app = new TestApp();
+        visitor = app.browser();
+        user = app.signedIn("ana@example.com", "USER");
+        admin = app.signedIn("admin@example.com", "ADMIN");
     }
 
-    private static MockHttpServletRequestBuilder setActive(int sensorId, boolean active) {
-        return post("/admin/sensors/{id}/active", sensorId).with(csrf()).param("active", String.valueOf(active));
+    @AfterEach
+    void stop() {
+        app.close();
     }
 
-    private int activeSensors() {
-        return jdbc.sql("SELECT count(*) FROM sensors WHERE active").query(Integer.class).single();
+    private static HttpResponse<String> setActive(Browser browser, int sensorId, boolean active) throws Exception {
+        return browser.post("/admin/sensors/" + sensorId + "/active", "active", String.valueOf(active));
+    }
+
+    private int activeSensors() throws Exception {
+        return app.count("SELECT count(*) FROM sensors WHERE active");
+    }
+
+    private List<Object> sensor93201() throws Exception {
+        return JsonPath.read(visitor.get("/api/sensors").body(), "$[?(@.id == 93201)]");
     }
 
     @Test
     @DisplayName("administrarea: fără cont trimite la login, utilizatorul primește 403, administratorul intră")
     void access() throws Exception {
-        mvc.perform(get("/admin")).andExpect(redirectedUrl("/login"));
-        mvc.perform(get("/admin").with(USER)).andExpect(status().isForbidden());
-        mvc.perform(get("/admin").with(ADMIN)).andExpect(status().isOk());
+        assertThat(location(visitor.get("/admin"))).isEqualTo("/login");
+        assertThat(user.get("/admin").statusCode()).isEqualTo(403);
+        assertThat(admin.get("/admin").statusCode()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("după login ajungi la pagina cerută înainte")
+    void returnsToRequestedPage() throws Exception {
+        visitor.get("/admin");
+        assertThat(location(visitor.login("admin@example.com", "parola-de-test"))).isEqualTo("/admin");
     }
 
     @Test
     @DisplayName("administratorul oprește un senzor, iar acesta dispare din API; apoi îl pornește la loc")
     void adminStopsSensor() throws Exception {
-        mvc.perform(setActive(93201, false).with(ADMIN)).andExpect(redirectedUrl("/admin"));
-        mvc.perform(get("/api/sensors")).andExpect(jsonPath("$[?(@.id == 93201)]").isEmpty());
+        assertThat(location(setActive(admin, 93201, false))).isEqualTo("/admin");
+        assertThat(sensor93201()).isEmpty();
 
-        mvc.perform(setActive(93201, true).with(ADMIN)).andExpect(redirectedUrl("/admin"));
-        mvc.perform(get("/api/sensors")).andExpect(jsonPath("$[?(@.id == 93201)]").isNotEmpty());
+        assertThat(location(setActive(admin, 93201, true))).isEqualTo("/admin");
+        assertThat(sensor93201()).isNotEmpty();
     }
 
     @Test
     @DisplayName("un utilizator obișnuit nu poate opri un senzor, nici trimițând cererea direct")
     void userCannotStopSensor() throws Exception {
-        mvc.perform(setActive(93201, false).with(USER)).andExpect(status().isForbidden());
-        mvc.perform(setActive(93201, false)).andExpect(redirectedUrl("/login"));
+        assertThat(setActive(user, 93201, false).statusCode()).isEqualTo(403);
+        assertThat(location(setActive(visitor, 93201, false))).isEqualTo("/login");
         assertThat(activeSensors()).isEqualTo(5);
     }
 
     @Test
     @DisplayName("fără protecția CSRF, nici administratorul nu poate opri un senzor")
     void csrfIsRequired() throws Exception {
-        mvc.perform(post("/admin/sensors/93201/active").param("active", "false").with(ADMIN)).andExpect(status().isForbidden());
+        assertThat(admin.postWithoutToken("/admin/sensors/93201/active", "active", "false").statusCode()).isEqualTo(403);
         assertThat(activeSensors()).isEqualTo(5);
     }
 
     @Test
     @DisplayName("un senzor inexistent dă 404")
     void unknownSensor() throws Exception {
-        mvc.perform(setActive(7, false).with(ADMIN)).andExpect(status().isNotFound());
+        assertThat(setActive(admin, 7, false).statusCode()).isEqualTo(404);
     }
 
     @Test
     @DisplayName("jurnalul arată eroarea ca text, fără să execute cod din ea (XSS)")
     void journalIsEscaped() throws Exception {
-        jdbc.sql("INSERT INTO ingestion_runs (sensor_id, started_at, saved, changed, error) VALUES (93201, now(), 0, 0, '<script>alert(1)</script>')").update();
-        mvc.perform(get("/admin").with(ADMIN))
-                .andExpect(content().string(containsString("&lt;script&gt;alert(1)&lt;/script&gt;")))
-                .andExpect(content().string(not(containsString("<script>alert(1)"))));
+        app.database.update("INSERT INTO ingestion_runs (sensor_id, started_at, saved, changed, error) VALUES (93201, now(), 0, 0, '<script>alert(1)</script>')");
+        assertThat(admin.get("/admin").body())
+                .contains("&lt;script&gt;alert(1)&lt;/script&gt;")
+                .doesNotContain("<script>alert(1)");
     }
 }
