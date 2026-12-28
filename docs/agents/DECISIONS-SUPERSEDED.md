@@ -10,6 +10,7 @@
 ## Index
 - D-001 · Surse de date: senzori Sensor.Community live, stația EEA ca referință pe istoric · _superseded-by D-011_
 - D-009 · Tehnologii: Node.js, Express, EJS, PostgreSQL · _superseded-by D-013_
+- D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript · _superseded-by D-017_
 
 ---
 
@@ -31,4 +32,13 @@
 - **Why:** Cunosc JavaScript și trebuie să pot explica și modifica codul fără AI la susținere. Laboratorul 2 cere în CI linter, teste pe Postgres real și `npm audit`.
 - **Rejected:** Java cu Spring Boot (mai mult de învățat și tot cere JavaScript în pagină); React și Next.js (multe concepte noi pentru o aplicație cu puține ecrane).
 - **Evidence:** cerințele din Laboratorul 2 (CI)
+- **Source:** user · confidence high
+
+## D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript
+- **Status:** superseded-by D-017
+- **Date:** 2026-12-22
+- **Rule:** Serverul web (API, login, roluri, alerte, raport) e în Java cu Spring Boot. Worker-ul care preia datele rămâne în JavaScript cu Node.js, iar paginile folosesc JavaScript în browser. Baza de date e PostgreSQL, cu SQL scris direct. Worker-ul e testat cu Vitest pe Postgres real și verificat cu ESLint. Local totul pornește cu Docker Compose.
+- **Why:** Știu JavaScript și vreau să înțeleg și concepte de Java, deci folosesc ambele limbaje. Worker-ul merge deja, are teste și colectează datele cerute de fișa P06, deci nu se rescrie. Serverul din Node.js are doar `/health`, deci schimbarea costă puțin acum.
+- **Rejected:** totul în JavaScript (D-009): un singur limbaj, mai simplu, dar fără Java; totul în Java: ar însemna rescrierea worker-ului care merge.
+- **Evidence:** server/ (serverul Java), src/worker.js; versiunile și bibliotecile: Q-012
 - **Source:** user · confidence high

@@ -1,15 +1,13 @@
 package ro.calitateaaerului;
 
+import java.sql.SQLException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.stereotype.Repository;
 
-@Repository
-class SensorRepository {
+/** Citește senzorii și ultimele lor valori. */
+final class SensorRepository {
 
     /** Câte un rând pentru fiecare senzor și poluant. Cheia primară găsește direct ultima valoare. */
     private static final String ACTIVE_WITH_LATEST = """
@@ -24,28 +22,28 @@ class SensorRepository {
             WHERE s.active
             ORDER BY s.id, p.pollutant""";
 
-    private final JdbcClient jdbc;
+    private final Database database;
 
-    SensorRepository(JdbcClient jdbc) {
-        this.jdbc = jdbc;
+    SensorRepository(Database database) {
+        this.database = database;
     }
 
-    List<Sensor> findActive() {
-        Map<Integer, Sensor> sensors = new LinkedHashMap<>();
-        jdbc.sql(ACTIVE_WITH_LATEST).query(row -> {
+    List<Sensor> findActive() throws SQLException {
+        var sensors = new LinkedHashMap<Integer, Sensor>();
+        database.query(ACTIVE_WITH_LATEST, row -> {
             int id = row.getInt("id");
             Sensor sensor = sensors.get(id);
             if (sensor == null) {
-                String source = row.getString("source");
-                sensor = new Sensor(id, source, Sensor.kindOf(source),
+                sensor = new Sensor(id, row.getString("source"),
                         row.getBigDecimal("latitude"), row.getBigDecimal("longitude"), new ArrayList<>());
                 sensors.put(id, sensor);
             }
-            OffsetDateTime measuredAt = row.getObject("measured_at", OffsetDateTime.class);
+            var measuredAt = row.getObject("measured_at", OffsetDateTime.class);
             if (measuredAt != null) {
                 sensor.latest().add(new Sensor.Reading(
                         row.getString("pollutant"), row.getBigDecimal("value"), measuredAt.toInstant()));
             }
+            return sensor;
         });
         return List.copyOf(sensors.values());
     }

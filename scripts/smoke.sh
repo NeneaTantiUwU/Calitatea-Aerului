@@ -19,7 +19,7 @@ report "serverul și baza de date" "$(status "$url/health")" 200
 report "pagina de login" "$(status "$url/login")" 200
 report "administrarea cere login" "$(status "$url/admin")" 302
 
-secure=$(curl -s -m 15 -D - -o /dev/null "$url/login" | grep -i '^set-cookie: JSESSIONID' | grep -ci '; *secure')
+secure=$(curl -s -m 15 -D - -o /dev/null "$url/login" | grep -i '^set-cookie: SESSION' | grep -ci '; *secure')
 report "cookie-ul merge doar prin HTTPS" "$secure" 1
 
 # Senzorii trimit la câteva minute, deci peste 30 de minute înseamnă că s-a oprit colectarea.

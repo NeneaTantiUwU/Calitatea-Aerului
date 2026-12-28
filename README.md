@@ -41,10 +41,20 @@ tehnice (D-002). Cerințele vin dintr-un interviu real: [INTERVIEW.md](INTERVIEW
 Datele vin de la senzori voluntari și dintr-un model, deci nu sunt măsurători oficiale. Detalii, licențe
 și restricții: [DATA.md](DATA.md).
 
+## Cum se calculează mediile
+
+Regulile sunt în D-016, iar codul în
+[Averages.java](server/src/main/java/ro/calitateaaerului/Averages.java).
+
+- Media unei ore e validă dacă avem măsurători în cel puțin 75% din ea.
+- Media pe 24 de ore e validă cu cel puțin 18 ore bune.
+- O oră fără destule date rămâne goală. Nu inventăm valori.
+- Valorile suspecte se numără separat și nu intră în medie. Valoarea brută rămâne în baza de date.
+
 ## Tehnologii
 
-Server web în Java cu Spring Boot, worker în Node.js pentru preluarea datelor, JavaScript în
-pagini, PostgreSQL și Docker Compose (D-013). Teste cu JUnit la server și Vitest la worker.
+Server web în Java simplu, fără framework, worker în Node.js pentru preluarea datelor,
+PostgreSQL și Docker Compose (D-017). Teste cu JUnit la server și Vitest la worker.
 
 ## Pornire locală
 
@@ -58,7 +68,8 @@ curl http://localhost:3000/api/sensors
 docker compose logs -f worker   # ce măsurători se salvează
 ```
 
-Documentația API-ului: http://localhost:3000/swagger-ui.html
+Documentația API-ului: http://localhost:3000/v3/api-docs (format OpenAPI,
+scrisă în [openapi.json](server/src/main/resources/openapi.json))
 
 Conturi (D-014): creează unul la http://localhost:3000/register. Ca să devină administrator,
 rulează comanda de mai jos cu emailul contului, apoi intră din nou în cont:

@@ -79,13 +79,14 @@ without new evidence. A rejected proposal is added there with the reason.
 ## 1. What this repo is
 A web app that shows the current air quality in Cluj-Napoca (scope: `README.md`).
 Built so far: the worker that saves measurements from two sources, the database, and
-the web server with `/health`, `/api/sensors`, accounts with two roles and the admin page.
+the web server with `/health`, `/api/sensors`, hourly and 24-hour averages (D-016), accounts
+with two roles and the admin page.
 These pages are unstyled until the design is decided (Q-006). No main screen yet. It runs on
 one server, behind Caddy (D-015).
 
 ## 2. Stack and commands
-Web server: Java 25, Spring Boot 4.2, Maven. Worker: Node.js 26, Vitest, ESLint. Both use
-PostgreSQL 16 and Docker Compose (D-013, Q-012). Settings come
+Web server: plain Java 25 without a framework, Maven, JUnit. Worker: Node.js 26, Vitest, ESLint. Both use
+PostgreSQL 16 and Docker Compose (D-017). Settings come
 from `.env`; names and examples are in `.env.example`.
 
 ```bash
@@ -101,7 +102,7 @@ from `.env`; names and examples are in `.env.example`.
 ```
 
 ## 3. Layout
-- `server/` — the Java web server: a controller per route group, a repository with the SQL.
+- `server/` — the Java web server: `Routes.java` lists every address and who may use it, `*Handlers` answer, `*Repository` hold the SQL, `Pages` the HTML, `Averages` the calculation rules. API docs: `server/src/main/resources/openapi.json`, by hand.
 - `src/` — the worker: `worker.js` (one loop per source), `ingest.js` (saving and journal), `http.js` (request with retries), `migrate.js`, `config.js`.
 - `src/sources/` — one adapter per data source: `name` and `fetchMeasurements`.
 - `migrations/` — SQL files, run once each, in name order. Never edit one that has run; add a new file.

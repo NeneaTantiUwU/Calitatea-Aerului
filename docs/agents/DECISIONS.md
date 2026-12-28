@@ -19,9 +19,10 @@
 - D-010 · Scorul și culorile cercului: după indicele european
 - D-011 · Surse de date: senzori Sensor.Community și Open-Meteo
 - D-012 · Aceeași oră cu altă valoare: rămâne ultima
-- D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript
 - D-014 · Conturi și roluri: utilizator și administrator
 - D-015 · Găzduire: server Contabo, cu Docker Compose și Caddy
+- D-016 · Medii: 75% din oră, 18 ore din 24, goluri vizibile, valori suspecte scoase
+- D-017 · Tehnologii: server web în Java simplu, worker în JavaScript
 
 ---
 
@@ -116,22 +117,13 @@
 - **Evidence:** src/ingest.js, migrations/002_open_meteo.sql, test/ingest.test.js
 - **Source:** user · confidence high
 
-## D-013 · Tehnologii: server web în Java, worker și pagini în JavaScript
-- **Status:** approved
-- **Date:** 2026-12-22
-- **Rule:** Serverul web (API, login, roluri, alerte, raport) e în Java cu Spring Boot. Worker-ul care preia datele rămâne în JavaScript cu Node.js, iar paginile folosesc JavaScript în browser. Baza de date e PostgreSQL, cu SQL scris direct. Worker-ul e testat cu Vitest pe Postgres real și verificat cu ESLint. Local totul pornește cu Docker Compose.
-- **Why:** Știu JavaScript și vreau să înțeleg și concepte de Java, deci folosesc ambele limbaje. Worker-ul merge deja, are teste și colectează datele cerute de fișa P06, deci nu se rescrie. Serverul din Node.js are doar `/health`, deci schimbarea costă puțin acum.
-- **Rejected:** totul în JavaScript (D-009): un singur limbaj, mai simplu, dar fără Java; totul în Java: ar însemna rescrierea worker-ului care merge.
-- **Evidence:** server/ (serverul Java), src/worker.js; versiunile și bibliotecile: Q-012
-- **Source:** user · confidence high
-
 ## D-014 · Conturi și roluri: utilizator și administrator
 - **Status:** approved
 - **Date:** 2026-12-22
 - **Rule:** Datele despre aer se văd fără cont. Contul are doar email și parolă, de minimum 10 caractere. Sunt două roluri. Utilizatorul are cont pentru setările lui (D-004, D-005). Administratorul, în plus, oprește și pornește senzori și vede jurnalul preluărilor. Rolul se verifică pe server. Contul nou e mereu utilizator; administratorul se numește direct în baza de date.
 - **Why:** Fișa P06 cere minimum 2 roluri cu permisiuni diferite. Cerem doar emailul și parola pentru că nu colectăm date personale inutile (D-008). Numirea în baza de date înseamnă că nu există o parolă de administrator în cod.
 - **Rejected:** cont obligatoriu pentru a vedea aerul: o piedică pentru cineva care vrea doar să iasă la plimbare (D-002).
-- **Evidence:** migrations/003_users.sql, server/src/main/java/ro/calitateaaerului/SecurityConfig.java, testele AccountTest și AdminTest
+- **Evidence:** migrations/003_users.sql, server/src/main/java/ro/calitateaaerului/Routes.java și WebServer.java, testele AccountTest și AdminTest
 - **Source:** user · confidence high
 
 ## D-015 · Găzduire: server Contabo, cu Docker Compose și Caddy
@@ -141,4 +133,22 @@
 - **Why:** Colectarea trebuie să meargă non-stop. Pe laptop s-a oprit de trei ori în prima zi, în total aproape 18 ore. Un singur server la aproape 8 € pe lună ține toate programele ambelor proiecte.
 - **Rejected:** Render cu Neon: gratuit, site-ul adoarme după 15 minute fără vizite, programul de colectare nu are plan gratuit, iar baza de date are ore limitate; plătit, costă mai mult decât serverul. Hetzner și OVH: modelele ieftine nu erau disponibile pe 23 decembrie 2026.
 - **Evidence:** deploy/Caddyfile, docs/DEPLOY.md, scripts/smoke.sh, testul ProxyTest
+- **Source:** user · confidence high
+
+## D-016 · Medii: 75% din oră, 18 ore din 24, goluri vizibile, valori suspecte scoase
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Media unei ore e validă dacă avem măsurători în cel puțin 9 din cele 12 intervale de 5 minute (75%). Media pe 24 de ore e validă cu cel puțin 18 ore valide. O oră fără destule date rămâne goală și marcată; nu completăm valori. O valoare e suspectă dacă trece de 500 µg/m³ sau dacă e de peste 5 ori și cu peste 50 µg/m³ mai mare decât mediana celorlalți senzori din acea oră (minimum 2). Valorile suspecte rămân în baza de date și se numără, dar nu intră în medie. Cercul arată ultima oră (D-010), iar media pe 24 de ore apare separat.
+- **Why:** Fișa P06 cere media glisantă pe 24 de ore, goluri marcate și valori aberante detectate. Numărăm intervale, nu măsurători, pentru că senzorii au ritmuri diferite: 93198 trimite cam 19 pe oră, ceilalți 23–24, deci un minim de 18 măsurători îi scotea 7 ore bune. Pragurile pentru valori suspecte sunt alegerea noastră, nu o regulă oficială.
+- **Rejected:** completarea orelor lipsă prin interpolare: ar arăta ca măsurate valori pe care nu le avem.
+- **Evidence:** server/src/main/java/ro/calitateaaerului/Averages.java, migrations/004_hourly_averages.sql, testele AveragesTest și AverageApiTest; verificat pe cele 22.216 măsurători colectate până la 2026-12-28
+- **Source:** user · confidence high
+
+## D-017 · Tehnologii: server web în Java simplu, worker în JavaScript
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Serverul web e în Java 25 fără framework: serverul HTTP din Java, SQL direct prin JDBC și pagini HTML scrise de server, fără JavaScript. Are două biblioteci: driverul PostgreSQL și bcrypt pentru parole. Se construiește cu Maven și se testează cu JUnit pe Postgres real. Worker-ul care preia datele rămâne în JavaScript cu Node.js, testat cu Vitest și verificat cu ESLint. Baza de date e PostgreSQL. Local totul pornește cu Docker Compose.
+- **Why:** Cerut de proprietarul proiectului. Codul se poate urmări de la cerere până la răspuns, fără părți ascunse într-un framework. Worker-ul merge și colectează datele cerute de fișa P06, deci nu se rescrie.
+- **Rejected:** Java cu Spring Boot (D-013): face singur multe lucruri, deci e mai greu de explicat. În schimb, sesiunile, protecția formularelor și verificarea rolurilor sunt acum codul nostru, acoperit de teste.
+- **Evidence:** server/, testele din server/src/test
 - **Source:** user · confidence high
